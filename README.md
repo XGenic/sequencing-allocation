@@ -4,7 +4,7 @@ On the same pancreas queries, changing preprocessing reduced an apparent 34.8-po
 
 **[Read the manuscript](paper/sequencing_allocation.pdf)** · [HTML and figure descriptions](paper/manuscript.html) · [Figure-to-result index](provenance/figure_sources.csv)
 
-The standalone PDF links to the exact Git commit containing its evidence. For offline reading, open `paper/manuscript.html` in the checkout to follow links to local files. Edit the manuscript in that HTML file and run `python run.py paper` to rebuild the PDF with the supplied vector figures and Typst’s embedded fonts. When updating results for a new release, commit the evidence first, update the manuscript’s `evidence-snapshot` link, then rebuild the PDF.
+The standalone PDF links to the exact Git commit containing its evidence. Table links open the archived CSV files directly. For offline reading, open `paper/manuscript.html` in the checkout to follow links to local files. Edit the manuscript in that HTML file and run `python run.py paper` to rebuild the PDF with the supplied vector figures and Typst’s embedded fonts. When updating results for a new release, commit the evidence first, update the manuscript’s `evidence-snapshot` link, then rebuild the PDF.
 
 ## Datasets used
 

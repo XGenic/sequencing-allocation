@@ -12,7 +12,7 @@ outside the supported subset stops the build rather than being dropped silently.
 import re
 from datetime import date
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 import xml.etree.ElementTree as ET
 import typst
 
@@ -93,7 +93,11 @@ class Converter:
         if value.startswith("#"):
             if value[1:] not in self.labels:raise ValueError(f"Missing link target {value}")
             return f"<{value[1:]}>"
-        return string(urljoin(self.base,value))
+        target=urlsplit(urljoin(self.base,value))
+        # Link to the table itself so access does not depend on GitHub's CSV preview.
+        if target.netloc=="github.com" and "/blob/" in target.path and target.path.endswith(".csv"):
+            target=target._replace(netloc="raw.githubusercontent.com",path=target.path.replace("/blob/","/",1))
+        return string(target.geturl())
 
     def inline(self,e,where):
         """Convert an element's mixed content. Source notes become footnotes in body text, plain text in captions."""
