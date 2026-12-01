@@ -1,0 +1,29 @@
+Nonlinear classifier check
+==========================
+The following settings were fixed before running the new classifier. This
+local protocol documents the design choices and has no external registration.
+
+Primary nonlinear model: 15 nearest neighbors by Euclidean distance in the
+same 20 whitened training PCs used by the logistic regression. Votes are
+weighted by inverse distance. Exact matches vote exclusively; ties resolve
+in training-row order and then in the dataset's fixed class order.
+
+Secondary sensitivity: divide each class's total vote by its observed
+training-cell count to give rare classes more weight. If a class is absent
+from training, it receives zero votes. No hyperparameters are tuned.
+
+Primary allocation result: 400 minus 100 training cells at 25,600 and
+204,800 captured UMIs on identical 1,024-UMI queries. Report all six shared
+budgets and held-out query depths 256, 1,024 and 2,048. Use the prior eight
+draws and eight donor folds, same training cells, exact molecule draws,
+features, PCA and queries. Match the archived logistic confusion matrix
+for every design.
+
+Cost result: the prior $100 pooled-rate designs, using both the 4,096- and
+7,500-UMI eligibility cohorts, each with the same 1,024- and 2,048-UMI
+queries. Report all candidate means, best observed depth, candidates within
+one F1 point, and a paired contrast against 7,500 when feasible.
+
+The score is equal-donor mean macro-F1 on eight subtypes. Report paired
+donor directions, leave-one-donor ranges and repeat Monte Carlo errors.
+These summarize generalization and redraw variability within this cohort.

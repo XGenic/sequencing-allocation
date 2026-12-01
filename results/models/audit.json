@@ -1,0 +1,31 @@
+{
+  "unique_training_designs": 1920,
+  "logistic_query_confusions_reproduced": 4608,
+  "audited_scores": 13824,
+  "n_query_donors": 8,
+  "paired_draws": 8,
+  "vst_default_success": 714,
+  "vst_default_fallback": 1926,
+  "vst_failed_after_fallback": 0,
+  "vst_fallback_fraction": 0.7295454545454545,
+  "ridge_4_candidate": [
+    {
+      "query_umi": 256,
+      "cell_exponent": 0.607142857142856,
+      "donor_resample_low": 0.3214285714285702,
+      "donor_resample_high": 0.7142857142857133
+    },
+    {
+      "query_umi": 1024,
+      "cell_exponent": 0.5714285714285704,
+      "donor_resample_low": 0.4285714285714274,
+      "donor_resample_high": 0.6785714285714277
+    },
+    {
+      "query_umi": 2048,
+      "cell_exponent": 0.5714285714285704,
+      "donor_resample_low": 0.4285714285714274,
+      "donor_resample_high": 0.5714285714285704
+    }
+  ]
+}
