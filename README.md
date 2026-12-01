@@ -4,6 +4,16 @@ This repository brings the healthy-pancreas pilot, both follow-up studies and th
 
 **[Read the manuscript](paper/sequencing_allocation.pdf)** · [HTML and figure descriptions](paper/manuscript.html) · [Figure-to-result index](provenance/figure_sources.csv)
 
+## Datasets used
+
+| Analysis | Exact public source | Inputs used |
+| --- | --- | --- |
+| Pancreas cell-type pilot and disease follow-up | Segerstolpe et al., [ArrayExpress E-MTAB-5061](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-5061) and [ENA PRJEB15401](https://www.ebi.ac.uk/ena/browser/view/PRJEB15401) | Integer read-count columns of `pancreas_refseq_rpkms_counts_3514sc.txt`, the SDRF sample annotations and ENA per-run read totals. The pilot used 995 cells from six healthy donors. The disease follow-up used 1,156 alpha and beta cells from ten donors. |
+| Blood cell-type, cost and donor-response studies | Hao et al., [GEO GSE164378](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE164378), RNA sample [GSM5008737](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5008737) | The RNA 3′ UMI matrix, barcodes and features (`GSM5008737_RNA_3P-*`) and the series-level annotations (`GSE164378_sc.meta.data_3P.csv.gz`). The T-cell study used baseline cells from eight donors. The paired response study used CD14 monocytes across three visits. |
+| Read-pair cost calibration | 10x Genomics, [1k PBMCs from a Healthy Donor (v3 chemistry)](https://www.10xgenomics.com/datasets/1-k-pbm-cs-from-a-healthy-donor-v-3-chemistry-3-standard-3-0-0), sample `pbmc_1k_v3`, Cell Ranger 3.0.0 | The molecule-info HDF5 file and metrics-summary CSV relate supporting read pairs to captured UMIs. The classification experiments use the cohorts above. |
+
+The [nine-file source ledger](data/sources.csv) gives each exact download URL, local filename, byte count and SHA-256 checksum. The [data guide](data/DATA.md) maps each analysis-ready matrix to its cell, donor and gene tables.
+
 ## Findings
 
 | Endpoint | Observed result |
@@ -29,10 +39,18 @@ This repository brings the healthy-pancreas pilot, both follow-up studies and th
 
 ## Run and verify
 
-Python 3.12 was used for the analyses. The checksum verifier requires only the Python standard library. For refitting or rendering, install the pinned packages in an isolated environment.
+On a computer with Git, Python 3.12 and access to this private repository, clone the study and verify the included inputs. These six matrices are sufficient to rerun the analyses offline after installing the dependencies.
 
 ```shell
+git clone https://github.com/XGenic/sequencing-allocation.git
+cd sequencing-allocation
 python run.py verify
+python -m venv .venv
+```
+
+Activate the environment with `source .venv/bin/activate` on macOS or Linux, or `.\.venv\Scripts\Activate.ps1` in Windows PowerShell. Then run the following commands from the repository root.
+
+```shell
 python -m pip install -r requirements.txt
 python run.py audit
 python run.py replay --workers 1
@@ -58,19 +76,17 @@ python run.py paper
 
 `classifier_robustness.py` runs the prespecified comparator, chance-baseline and query-depth check defined in the [robustness protocol](provenance/robustness_protocol.txt). It resumes completed draws, asserts that every archived logistic and kNN confusion is reproduced, and writes `results/models/robustness_*`.
 
-## Source files and portable Git history
+## Rebuild the inputs from the public datasets
 
-The Desktop working copy includes all nine original source files under `data/raw/` (1.92 GB). The portable Git bundle includes the analysis-ready data. Git omits the full archive downloads and generated caches. Each original input has a URL, byte count and SHA-256 digest in the [source ledger](data/sources.csv).
+From the activated environment, run the commands below to recreate the analysis inputs in a new directory. Fetching populates `data/raw/` with the nine source files (1.92 GB total) and verifies each against the ledger. Eight files come from the public archives. The ninth is the [exact ENA run-report snapshot](provenance/archive_records/ena_runs.tsv) used by the study. ENA can return the same run records in a different order, which changes the checksum. The ledger preserves the original query URL.
 
 ```shell
-git clone sequencing-allocation.bundle sequencing-allocation
-cd sequencing-allocation
 python run.py fetch-sources
 python run.py verify --raw
 python run.py rebuild-data --to ../sequencing-allocation-input-rebuild
 ```
 
-The Desktop copy can start with `verify --raw`. `rebuild-data` streams the full archives into a new destination and compares all six matrices and their cell/gene tables with the included inputs. The optional `ALLOCATION_RAW` environment variable selects another directory holding the nine source files.
+`rebuild-data` reads those files and compares all six rebuilt matrices and their cell/gene tables with the included inputs. Choose a destination that does not yet exist. If you already have the nine files, set `ALLOCATION_RAW` to their directory and start with `verify --raw`. If you received the portable Git bundle, use `git clone sequencing-allocation.bundle sequencing-allocation` for the clone step above.
 
 ## Reading the results
 
