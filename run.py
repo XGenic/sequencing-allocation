@@ -44,8 +44,9 @@ def fetch():
                 # ENA can return these run records in a different row order.
                 shutil.copyfile(ROOT / "provenance/archive_records/ena_runs.tsv", temp)
             else:
+                request = urllib.request.Request(row["url"], headers={"User-Agent": "SequencingAllocation/1.0 (+https://github.com/XGenic/sequencing-allocation)"})
                 with temp.open("wb") as file:
-                    with urllib.request.urlopen(row["url"],timeout=180) as response:
+                    with urllib.request.urlopen(request,timeout=180) as response:
                         shutil.copyfileobj(response,file,4*1024*1024)
             if not check_raw(temp,row):raise ValueError(f"Published bytes differ from recorded source {row['file']}")
             temp.replace(target)
