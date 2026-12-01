@@ -1,0 +1,15 @@
+{
+  "pan_masked_shallow_gap_range": [
+    0.0295661001622759,
+    0.091130648970986
+  ],
+  "beta_disjoint_splits": 120,
+  "beta_reference_mean": 0.010161378893958177,
+  "beta_budgeted_mean": 0.018399859506300475,
+  "beta_positive_differences": 52,
+  "beta_difference_median": -0.009414134499391994,
+  "beta_difference_descriptive_10th_90th": [
+    -0.06262739405368448,
+    0.10297324843079181
+  ]
+}

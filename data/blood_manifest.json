@@ -1,0 +1,28 @@
+{
+  "accession": "GSM5008737",
+  "matrix": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5008nnn/GSM5008737/suppl/GSM5008737_RNA_3P-matrix.mtx.gz",
+  "labels": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE164nnn/GSE164378/suppl/GSE164378_sc.meta.data_3P.csv.gz",
+  "n_full": 161764,
+  "baseline": 53364,
+  "baseline_target": 20545,
+  "eligible": 20465,
+  "analyzed": 9600,
+  "types": [
+    "CD4 Naive",
+    "CD4 TCM",
+    "CD4 TEM",
+    "CD8 Naive",
+    "CD8 TCM",
+    "CD8 TEM",
+    "Treg",
+    "MAIT"
+  ],
+  "minimum_umi": 2048,
+  "maximum_difference_author_total": 0,
+  "sampling": "1200 per donor, label-blind after eligibility; seed 614029",
+  "hashes": {
+    "matrix.mtx.gz": "0ecba0d5463c9ecf53b1f191a4c1629cee02c99741d5e442ef3a2154b3ab0af4",
+    "features.tsv.gz": "9f3a435942cab5fa1bf41aac342d17ec4818d8c20139b5bcb3713cdedfdee7d1",
+    "barcodes.tsv.gz": "aae8e3ab848d9b80a3c52bde969e81c6696db2c778e9747603d0c24e6a86cee2"
+  }
+}

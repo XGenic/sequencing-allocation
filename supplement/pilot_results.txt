@@ -1,0 +1,182 @@
+Cell number versus sequencing depth in healthy human pancreas
+============================================================
+
+Findings
+--------
+Primary test depth was 10,000 raw reads per cell. Delta is the 300-cell
+arm's mean macro-F1 minus the 75-cell arm's mean, in percentage points.
+The final column counts donor means favoring the 300-cell strategy.
+
+Training reads   Depth/300   Depth/75   F1/300   F1/75   Delta pp   Donors/6
+         4,800          16         64   0.8645  0.6791    +18.541        6
+         9,600          32        128   0.9188  0.6892    +22.958        6
+        19,200          64        256   0.9469  0.5986    +34.835        6
+        38,400         128        512   0.9254  0.5948    +33.057        6
+        76,800         256      1,024   0.8917  0.6145    +27.721        6
+       153,600         512      2,048   0.8657  0.7063    +15.946        6
+       307,200       1,024      4,096   0.9180  0.8139    +10.408        6
+       614,400       2,048      8,192   0.9574  0.8900     +6.735        6
+     1,228,800       4,096     16,384   0.9718  0.9266     +4.527        6
+     2,457,600       8,192     32,768   0.9772  0.9419     +3.527        6
+     3,750,000      12,500     50,000   0.9797  0.9479     +3.182        6
+
+Crossover checks by fixed test depth and PCA setting
+
+Whitened   1,000 test reads per cell  |  300-cell arm leads on the full grid.
+Whitened  10,000 test reads per cell  |  300-cell arm leads on the full grid.
+Whitened  50,000 test reads per cell  |  300-cell arm leads on the full grid.
+Ordinary   1,000 test reads per cell  |  300-cell arm leads on the full grid.
+Ordinary  10,000 test reads per cell  |  300-cell arm leads on the full grid.
+Ordinary  50,000 test reads per cell  |  300-cell arm leads on the full grid.
+
+The primary arm means favor 300 cells in every donor at every budget.
+At 3.75 million training reads, 63 of 120 individual donor/draw pairs
+favored 300 cells, 32 tied, and 25 favored 75 cells. Averaging the
+paired differences at that budget gives a 3.18-point advantage.
+At 19,200 training reads, mean per-class F1 for 300 versus 75 cells
+was 0.967 versus 0.126 for gamma and 0.916 versus 0.242 for delta.
+At the same budget and 10,000 test reads per cell, ordinary PCA
+gave an overall gap of 28.8 points versus 34.8 with whitened PCA.
+
+This grid describes six broad pancreatic cell types in the six observed
+healthy donors. Published labels were inferred from full-depth RNA profiles.
+Transfer to other tissues, technologies, or finer labels is untested.
+
+Design
+------
+This experiment asks how to allocate a fixed number of training reads for
+cell-type prediction in a new donor. The six healthy donors H1-H6 in the
+Segerstolpe et al. Smart-seq2 study contribute 995 cells. The six types are
+acinar (112), alpha (443), beta (171), delta (59), ductal (135), and
+gamma/PP (75). We used the archive's normal-disease-status and QC-pass (OK)
+fields and the authors' inferred labels. There were 1,980 healthy-donor wells
+and 1,097 healthy QC-pass cells before restricting to these six types.
+The cohort includes all 995 qualifying cells at every budget. The smallest
+original library has 52,950 reads, enough for the largest simulated depth.
+
+One whole donor is held out at a time. Each of the other five donors supplies
+60 uniformly sampled cells for the 300-cell arm. The first 15 of those same
+60 per donor form the 75-cell arm. Cell labels play no part in the draw. The
+smaller arm gets exactly four times the per-cell depth. Both cell selections
+remain fixed across budgets within a repeat, and the read samples at lower
+depths are nested within higher depths. There are 20 paired draws and six
+folds per budget. No held-out cell contributes to training statistics.
+
+The eleven per-cell depths for the 300-cell arm are 16, 32, 64, 128, 256,
+512, 1,024, 2,048, 4,096, 8,192, and 12,500. Total training budgets range
+from 4,800 to 3,750,000 reads. Acquiring, labeling, and preparing cells
+incur additional costs beyond these read budgets.
+
+Read accounting
+---------------
+The study deposited RPKM values and integer read counts side by side in the
+same file. Only the integer count block is used. Each cell maps one-to-one
+to a single-end ENA sequencing run through its run accession and sample name.
+Endogenous rows with identical symbols are summed. The 92 ERCC spike-ins
+and eGFP are excluded from predictors. We verify that endogenous plus
+control counts never exceed the ENA raw read total for any included cell.
+
+Sampling is retrospective, at the count-table level. Each cell's sampling
+population consists of its endogenous gene counts and a residual category
+equal to ENA total reads minus the endogenous counts. That residual includes
+spike-ins and reads that did not contribute to an endogenous feature. An
+exact multivariate hypergeometric draw without replacement from this
+population sums to the prescribed raw read count even when the number of
+usable reads varies. This uses the deposited counts as read assignments.
+Molecular capture, library preparation, and alignment predate the simulation.
+
+Training and evaluation
+-----------------------
+Within each cell, endogenous counts are scaled to 10,000 and log1p
+transformed. An all-zero endogenous profile stays zero. The training arm's
+log-count variance selects up to 1,000 genes with stable tie resolution in
+source order. Centered PCA with 20 whitened components is fit on that arm.
+Whitening puts the PC scores on a common training variance scale. A
+class-balanced, multinomial L2 logistic regression uses those scores.
+The sklearn C is 1 / (0.01 x training-cell count), keeping regularization
+on mean loss constant across the two sample sizes. Hyperparameters were
+fixed before scoring. All model fitting uses the five training donors.
+
+After inspecting the primary curves, we repeated the full grid using
+ordinary, unwhitened PCA. The data, cell and read draws, selected genes,
+number of PCs, and logistic regression settings match the primary run.
+This checks how the ranking depends on scaling the PCA coordinates.
+
+Every eligible cell of the excluded donor is evaluated against its
+published full-depth RNA-derived annotation. Primary evaluation fixes all
+query cells at 10,000 raw reads. Sensitivity evaluations use 1,000 and
+50,000 raw reads on the same cells. Test profiles are drawn separately
+from training simulations, nested across test depths, and shared across
+all models. Test reads are outside the training budget.
+
+Macro-F1 averages F1 equally across the six types within a donor. Each
+type appears in every test donor. The plotted score averages equally over
+the six donors and training draws. A difference is shallow minus deep,
+so positive values favor 300 cells. A crossover is a change of sign
+between adjacent measured budgets. The plot brackets the change without
+fitting a continuous crossing point.
+
+Donor lines show heterogeneity. The omit-one columns drop one donor from
+the final six-donor mean without refitting. The MCSE is the standard error
+across paired random draws of the mean difference across these six donors.
+It quantifies training resampling precision conditional on the cohort and
+fixed test profiles. The donors' training folds overlap. Population-level
+uncertainty remains unquantified.
+
+Reproduce
+---------
+The included cohort supports an offline rerun after installing the listed
+Python dependencies. From the unzipped directory, run
+
+    python -m pip install -r requirements.txt
+    python experiment.py
+    python plot_results.py
+    python check_results.py
+
+To repeat the ordinary-PCA sensitivity run and audit its results, run
+
+    python experiment.py --unwhitened
+    python check_results.py --results-dir ordinary_pca
+    python plot_results.py --results-dir ordinary_pca --out ordinary_pca/cell_depth_budget.png
+
+For an independent rebuild from the public archives, run
+
+    python experiment.py --rebuild
+
+The rebuild fetches the 723 MB source matrix and two smaller metadata
+tables. Original URLs, byte sizes, SHA-256 digests, and cohort digests are
+in cohort/manifest.json. Gene columns in cohort/counts.npz follow
+cohort/genes.csv, and matrix rows follow cohort/cells.csv. For a short
+code check, use --repeats 2 --results-dir quick instead of replacing the
+included 20-repeat results.
+
+Files
+-----
+cell_depth_budget.png                Primary figure
+experiment.py                       Cohort preparation, modeling, and summaries
+plot_results.py                     Recreates the primary figure
+check_results.py                    Independently rebuilds scores from class counts
+cohort/                             Included integer-count subset and provenance
+results/budget_summary.csv          Arm means, differences, and donor diagnostics
+results/donor_means.csv             Paired arm means for each excluded donor
+results/fold_scores.csv             Every evaluation, including accuracy and recall
+results/cell_type_scores.csv.gz     Per-type support, true positives, predictions, F1, recall
+results/cohort_by_donor.csv         Number of eligible cells by donor and type
+results/run.json                    Model settings, fit count, and software versions
+ordinary_pca/                       Unwhitened PCA figure and result tables
+
+Sources
+-------
+Segerstolpe et al., Cell Metabolism (2016). Single-Cell Transcriptome
+Profiling of Human Pancreatic Islets in Health and Type 2 Diabetes.
+https://doi.org/10.1016/j.cmet.2016.08.020
+https://sandberglab.se/tool/pancreas
+https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-5061
+https://www.ebi.ac.uk/ena/browser/view/PRJEB15401
+
+Gowri et al., A measurement noise scaling law for cellular representation
+learning. Their single-cell code varies cell numbers and UMI depth and
+scores representations using auxiliary information. This experiment tests
+the allocation question with supervised prediction and raw-read thinning.
+https://arxiv.org/abs/2503.02726
+https://github.com/g-kl/noise-scaling/

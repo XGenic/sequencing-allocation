@@ -1,0 +1,15 @@
+{
+  "cells_checked": 161764,
+  "max_umi_error": 0,
+  "monocyte_cells": 42690,
+  "cells_by_visit": {
+    "0": 16631,
+    "7": 14646,
+    "2": 11413
+  },
+  "counts_stored": 354321830,
+  "cost_training_cells": 4918,
+  "budget_monocyte_cells": 6144,
+  "seed": 119057,
+  "geo_accession": "GSM5008737"
+}

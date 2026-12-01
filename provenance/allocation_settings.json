@@ -1,0 +1,22 @@
+{
+  "python": "3.12.6",
+  "pancreas_draws": 20,
+  "pancreas_donor_folds": 6,
+  "pancreas_model_fits": 23760,
+  "pancreas_evaluations": 118800,
+  "original_scores_reconciled": 7920,
+  "blood_draws": 8,
+  "blood_donor_folds": 8,
+  "blood_allocation_fits": 3456,
+  "blood_cost_and_log_fits": 1984,
+  "disease_directed_disjoint_splits": 120,
+  "disease_draws": 8,
+  "disease_label_permutations": 210,
+  "estimands": [
+    "equal-donor macro-F1",
+    "donor pseudobulk effects",
+    "within-donor gene correlations"
+  ],
+  "raw_counts_source": "GSM5008737",
+  "primary_pancreas_source": "E-MTAB-5061"
+}

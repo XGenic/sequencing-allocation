@@ -1,0 +1,34 @@
+{
+  "accession": "E-MTAB-5061",
+  "sequencing_archive": "PRJEB15401",
+  "sources": {
+    "pancreas_refseq_rpkms_counts_3514sc.txt": {
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/061/E-MTAB-5061/Files/pancreas_refseq_rpkms_counts_3514sc.txt",
+      "bytes": 722957491,
+      "sha256": "e51b72df9bbb4a5a6aed46ffb3345783dbce5b03d4718ca35b3ac45ce54e38c3"
+    },
+    "E-MTAB-5061.sdrf.txt": {
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/061/E-MTAB-5061/Files/E-MTAB-5061.sdrf.txt",
+      "bytes": 2665069,
+      "sha256": "65161475631723b384fcacdb2bbcdfbcfcb93fcdfe25c58fa23f474e95e5572b"
+    },
+    "ena_runs.tsv": {
+      "url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB15401&result=read_run&fields=run_accession,experiment_accession,sample_accession,sample_alias,experiment_alias,library_layout,read_count,base_count&format=tsv&limit=0",
+      "bytes": 397714,
+      "sha256": "7fe8cad3bc844029ab2ce48709507cc52844733d34d0d99de18eaec05dd387d2"
+    }
+  },
+  "source_cells": 3514,
+  "healthy_wells": 1980,
+  "healthy_qc_pass": 1097,
+  "included_cells": 995,
+  "source_rows": 26271,
+  "excluded_control_rows": 93,
+  "endogenous_symbols": 25453,
+  "nonzero_counts": 5747841,
+  "cohort_sha256": {
+    "counts.npz": "796f119fdf172e98340f349e4d564db9d3cc3371d390aa913d6cbcf20d6deaab",
+    "cells.csv": "3343caf17e460e48c6ab54f781d92cb527c685b22fe4435d5308f025a9a24c62",
+    "genes.csv": "cadc75a03c969d2c94008f5699951b1f061f440bc76bed09be9c4523e84cecac"
+  }
+}

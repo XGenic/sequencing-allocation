@@ -1,0 +1,37 @@
+{
+  "versions": {
+    "python": "3.12.6",
+    "numpy": "1.26.4",
+    "scipy": "1.13.0",
+    "pandas": "2.2.2",
+    "sklearn": "1.4.2"
+  },
+  "seed": 20261127,
+  "repeats": 2,
+  "fitted_models": 264,
+  "raw_training_depths_per_shallow_cell": [
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    12500
+  ],
+  "test_depths": [
+    1000,
+    10000,
+    50000
+  ],
+  "primary_test_depth": 10000,
+  "shallow_train_cells": 300,
+  "deep_train_cells": 75,
+  "components": 20,
+  "max_features": 1000,
+  "pca_whitening": true,
+  "mean_loss_l2_penalty": 0.01
+}

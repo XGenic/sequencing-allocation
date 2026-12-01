@@ -1,0 +1,15 @@
+numpy==1.26.4
+scipy==1.13.0
+pandas==2.2.2
+scikit-learn==1.4.2
+matplotlib==3.9.0
+threadpoolctl==3.5.0
+scanpy==1.10.4
+anndata==0.10.9
+numba==0.60.0
+scikit-misc==0.5.1
+umap-learn==0.5.7
+h5py==3.12.1
+pydeseq2==0.4.12
+reportlab==4.4.9
+pypdf==6.10.0

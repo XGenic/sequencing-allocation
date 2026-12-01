@@ -1,0 +1,9 @@
+{
+  "export": "https://zenodo.org/records/22883697",
+  "cells": 161764,
+  "matching_own_SCT": 161764,
+  "matching_GEO_RNA": 720,
+  "median_absolute_RNA_error": 1082.0,
+  "max_absolute_RNA_error": 54726,
+  "used_for_analysis": false
+}

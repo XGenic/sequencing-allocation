@@ -1,0 +1,3 @@
+visit,genes,tested,wald_BH_05,pooled_BH_05,paired_t_BH_05,paired_exact_BH_05,minimum_Wald_BH
+early,7501,7501,749,605,103,0,2.024576554386192e-164
+late7,7501,7501,1,5,0,0,2.481532213952586e-40

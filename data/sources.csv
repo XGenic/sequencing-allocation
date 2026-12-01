@@ -1,0 +1,10 @@
+file,study,url,bytes,sha256
+pancreas_refseq_rpkms_counts_3514sc.txt,E-MTAB-5061 / PRJEB15401,https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/061/E-MTAB-5061/Files/pancreas_refseq_rpkms_counts_3514sc.txt,722957491,e51b72df9bbb4a5a6aed46ffb3345783dbce5b03d4718ca35b3ac45ce54e38c3
+E-MTAB-5061.sdrf.txt,E-MTAB-5061 / PRJEB15401,https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/061/E-MTAB-5061/Files/E-MTAB-5061.sdrf.txt,2665069,65161475631723b384fcacdb2bbcdfbcfcb93fcdfe25c58fa23f474e95e5572b
+ena_runs.tsv,E-MTAB-5061 / PRJEB15401,"https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB15401&result=read_run&fields=run_accession,experiment_accession,sample_accession,sample_alias,experiment_alias,library_layout,read_count,base_count&format=tsv&limit=0",397714,7fe8cad3bc844029ab2ce48709507cc52844733d34d0d99de18eaec05dd387d2
+GSM5008737_RNA_3P-matrix.mtx.gz,GSM5008737,https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5008nnn/GSM5008737/suppl/GSM5008737_RNA_3P-matrix.mtx.gz,1125353463,0ecba0d5463c9ecf53b1f191a4c1629cee02c99741d5e442ef3a2154b3ab0af4
+GSM5008737_RNA_3P-barcodes.tsv.gz,GSM5008737,https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5008nnn/GSM5008737/suppl/GSM5008737_RNA_3P-barcodes.tsv.gz,683095,aae8e3ab848d9b80a3c52bde969e81c6696db2c778e9747603d0c24e6a86cee2
+GSM5008737_RNA_3P-features.tsv.gz,GSM5008737,https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5008nnn/GSM5008737/suppl/GSM5008737_RNA_3P-features.tsv.gz,233354,9f3a435942cab5fa1bf41aac342d17ec4818d8c20139b5bcb3713cdedfdee7d1
+hao_original_metadata.csv.gz,GSE164378,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE164nnn/GSE164378/suppl/GSE164378_sc.meta.data_3P.csv.gz,3119866,eaf9acf53cf24c86ebf6228ebef4f0bf682c5ea8c7018a3aa42a386a28f232ab
+calibration_molecules.h5,10x PBMC 1k v3,https://cf.10xgenomics.com/samples/cell-exp/3.0.0/pbmc_1k_v3/pbmc_1k_v3_molecule_info.h5,68457221,661c806362b370ab96e0490e1e9c96ebe7dff4b84e788a45b311be66cfd303c8
+calibration_metrics.csv,10x PBMC 1k v3,https://cf.10xgenomics.com/samples/cell-exp/3.0.0/pbmc_1k_v3/pbmc_1k_v3_metrics_summary.csv,682,992fa10cd3f7e1829c4a666f082f4a0e7e6d2c43c646f5c8cbf3991fda8fa172
