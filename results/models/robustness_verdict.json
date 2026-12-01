@@ -1,0 +1,31 @@
+{
+  "protocol": "provenance/robustness_protocol.txt",
+  "molecule_budget": {
+    "scores": 26880,
+    "archived_confusions_reproduced": 4608,
+    "primary_budget_umi": 25600,
+    "primary_query": "fixed_1024",
+    "new_comparators_with_reversal": 0,
+    "new_comparators": 5,
+    "verdict": "not robust",
+    "reversing_comparators": [
+      "knn_whitened"
+    ]
+  },
+  "dollar_budget": {
+    "scores": 16128,
+    "archived_confusions_reproduced": 4608,
+    "primary_contrast": "363 x 4096 minus 192 x 7500, eligibility 7500, query 1024",
+    "new_comparators_with_penalty": 4,
+    "new_comparators": 5,
+    "verdict": "robust",
+    "penalized_comparators": [
+      "knn_cosine",
+      "knn_cv",
+      "knn_unwhitened",
+      "knn_whitened",
+      "logistic",
+      "random_forest"
+    ]
+  }
+}

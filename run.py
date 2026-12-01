@@ -100,6 +100,7 @@ def audit(root):
     call(root,"summarize_models.py")
     subprocess.run([sys.executable,"-B","-c","from model_diagnostic import summarize; summarize()"],
                    check=True,cwd=root/"analysis",env=ENV)
+    call(root,"classifier_robustness.py","--summarize-only")
 
 def isolated(check,workers):
     cache=ROOT/".cache";cache.mkdir(exist_ok=True)
@@ -137,11 +138,13 @@ def reproduce(dest,workers):
                       ("blood_cost",[]),("disease",[]),("pan_hvg",["hvg","--workers",workers]),
                       ("pan_hvg",["pearson","--workers",workers]),("blood_queries",["--workers",workers]),
                       ("extended_cost",["--workers",workers]),("paired_de",["--workers",1]),("paired_recovery",[]),
-                      ("model_family",["--workers",workers]),("model_diagnostic",["--workers",workers])]:
+                      ("model_family",["--workers",workers]),("model_diagnostic",["--workers",workers]),
+                      ("classifier_robustness",["--workers",workers])]:
         call(dest,name+".py",*args)
     audit(dest)
     for key in ("pilot/fold_scores.csv","ordinary_pca/fold_scores.csv","allocation/pan_budget_summary.csv",
-                "controls/query_crossovers.csv","controls/paired_recovery_summary.csv","models/contrasts.csv","models/dollar_curves.csv"):
+                "controls/query_crossovers.csv","controls/paired_recovery_summary.csv","models/contrasts.csv","models/dollar_curves.csv",
+                "models/robustness_contrasts.csv","models/robustness_cost_contrasts.csv"):
         compare_tables(dest/"results"/key,ROOT/"results"/key)
     call(dest,"publication_figures.py");call(dest,"render_paper.py")
     print("Rebuilt analyses and manuscript in",dest,flush=True)

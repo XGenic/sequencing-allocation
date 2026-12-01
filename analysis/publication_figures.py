@@ -35,6 +35,16 @@ def save(fig,stem):
     plt.close(fig)
 def trend(a,x,y,label,color,mark="o",style="-"):
     a.plot(x,y,marker=mark,ls=style,color=color,label=label,ms=3.2)
+# Classifier styles shared by the allocation and cost figures: (label, color, line style, line width)
+MODELS={"logistic":("Logistic",TEAL,"-",2.1),"knn_whitened":("kNN, whitened",RUST,"--",1.5),
+        "knn_unwhitened":("kNN, unwhitened","#d39066","-",1.2),"knn_cosine":("kNN, cosine",PURPLE,"-",1.2),
+        "knn_cv":("kNN, CV-chosen k","#a99cc9","-",1.2),"random_forest":("Random forest",GOLD,"-",1.2),
+        "centroid_spearman":("Spearman centroid","#6f8a90","-",1.2)}
+def contrast(a,x,y,functional,model):
+    """Paired 400 − 100 contrast; open markers where the winning arm is within 3 points of chance."""
+    label,color,style,width=MODELS[model]
+    a.plot(x,y,ls=style,color=color,lw=width,label=label)
+    a.scatter(x,y,s=17,zorder=3,color=[color if f else "white" for f in functional],edgecolors=color,linewidths=1)
 
 def preprocessing():
     z=read("allocation/pan_budget_summary.csv");g=z[z["query"].eq("fixed_10k")]
@@ -70,44 +80,56 @@ def preprocessing():
     save(f,"1_preprocessing")
 
 def allocation():
-    z=read("allocation/pan_budget_summary.csv");z=z[z["query"].eq("fixed_10k")&z.budget.eq(19200)].set_index("variant")
-    m=read("models/contrasts.csv");m=m[m.query_umi.eq(1024)]
+    arms=read("models/robustness_arms.csv");con=read("models/robustness_contrasts.csv")
+    fixed=arms[arms.query_condition.eq("fixed_1024")];chance=fixed.chance_prior.mean()
     heat=read("controls/query_allocations.csv");heat=heat[heat.query_umi.eq(1024)].pivot(index="n",columns="training_depth",values="macro_f1")
-    f,axes=make();a,b,c,d=axes.flat;xx=np.arange(2)
-    panel(a,"A","Pancreas marker dependence at 19,200 reads")
-    for arm,label,col,off in [("shallow","300 cells",TEAL,-.18),("deep","75 cells",RUST,.18)]:
-        bars=a.bar(xx+off,z.loc[["sqrt","masked_sqrt"],arm],.33,color=col,label=label)
-        a.bar_label(bars,fmt="%.2f",padding=1,fontsize=7)
-    a.set_xticks(xx,["All genes eligible","Ten markers masked"]);a.set_ylabel("Held-out macro-F1");a.set_ylim(0,1.17)
-    a.legend(loc="upper right",ncol=2)
-    panel(b,"B","T-cell macro-F1 on the molecule grid")
+    f,axes=make();a,b,c,d=axes.flat
+    panel(a,"A","T-cell scores at 25,600 UMIs by classifier")
+    s=fixed[fixed.budget_umi.eq(25600)].set_index(["model","n"]);xx=np.arange(len(MODELS))
+    a.axhspan(chance,chance+.03,color="#e9eeec",zorder=0);a.axhline(chance,color="#697a7e",ls=":",lw=1.1,label="Chance")
+    for n,col,off in [(100,RUST,-.19),(400,TEAL,.19)]:
+        values=[s.loc[(m,n),"macro_f1"] for m in MODELS]
+        bars=a.bar(xx+off,values,.36,color=col,label=f"{n} cells")
+        a.bar_label(bars,fmt="%.2f",padding=1,fontsize=5.9)
+    a.set_xticks(xx,["Logistic","kNN\nwhitened","kNN\nunwhitened","kNN\ncosine","kNN\nCV k","Random\nforest","Spearman\ncentroid"],fontsize=6.3)
+    a.set_ylim(0,.31);a.set_ylabel("Held-out macro-F1");a.legend(ncol=3,loc="upper right",columnspacing=.7)
+    panel(b,"B","Logistic macro-F1 on the molecule grid")
     b.grid(False);pal=LinearSegmentedColormap.from_list("allocation",["#f3f4ed","#aed5ca","#23737d","#103f56"])
     b.imshow(heat.to_numpy(),aspect="auto",origin="lower",cmap=pal,vmin=.05,vmax=.52)
     for i,j in np.ndindex(heat.shape):
-        value=heat.iat[i,j];b.text(j,i,f"{value:.2f}",ha="center",va="center",fontsize=6.7,color="white" if value>.325 else INK)
+        value=heat.iat[i,j];near=value<chance+.03
+        b.text(j,i,f"{value:.2f}",ha="center",va="center",fontsize=6.7,style="italic" if near else "normal",
+               color="white" if value>.325 else ("#8a9a9e" if near else INK))
     for n,depth in [(100,256),(400,64),(100,2048),(400,512)]:
         i=heat.index.get_loc(n);j=heat.columns.get_loc(depth)
         b.add_patch(Rectangle((j-.47,i-.46),.94,.92,fill=False,edgecolor="#a4381d",lw=1.2))
     b.set_xticks(range(8),["16","32","64","128","256","512","1k","2k"]);b.set_yticks(range(6),[str(v) for v in heat.index])
     b.set_xlabel("Training UMIs per cell");b.set_ylabel("Training cells")
-    panel(c,"C","The crossover moves with the classifier")
-    for model,label,col,style in [("logistic","Logistic",TEAL,"-"),("knn","15-neighbor",RUST,"-"),("knn_balanced","Prior-adjusted neighbor",PURPLE,"--")]:
-        x=m[m.model.eq(model)].sort_values("budget_umi")
-        trend(c,x.budget_umi,100*x.delta,label,col,"o",style)
-    c.axhline(0,color="#697a7e",lw=.8);logaxis(c,sorted(m.budget_umi.unique()))
-    c.set_xlabel("Total training UMIs");c.set_ylabel("400 − 100 cells (F1 points)");c.legend(loc="lower right")
-    panel(d,"D","Scores at the two primary T-cell budgets")
-    cat=[("logistic",25600),("knn",25600),("logistic",204800),("knn",204800)];xx=np.arange(4)
-    s=m.set_index(["model","budget_umi"])
-    for name,label,col,off in [("f1_100","100 cells",RUST,-.18),("f1_400","400 cells",TEAL,.18)]:
-        bars=d.bar(xx+off,[s.loc[k,name] for k in cat],.33,color=col,label=label)
-        d.bar_label(bars,fmt="%.2f",padding=1,fontsize=6.5)
-    d.set_xticks(xx,["Logistic\n25.6k","kNN\n25.6k","Logistic\n204.8k","kNN\n204.8k"])
-    d.set_ylim(0,.48);d.set_ylabel("Held-out macro-F1");d.set_xlabel("Classifier and total training UMIs");d.legend(ncol=2,loc="upper left")
+    panel(c,"C","400 − 100 cells by classifier, 1,024-UMI queries")
+    q=con[con.query_condition.eq("fixed_1024")]
+    for m in MODELS:
+        x=q[q.model.eq(m)].sort_values("budget_umi")
+        contrast(c,x.budget_umi,100*x.delta,np.where(x.delta>0,x.functional_400,x.functional_100),m)
+    c.axhline(0,color="#697a7e",lw=.8);logaxis(c,sorted(q.budget_umi.unique()))
+    c.set_xlabel("Total training UMIs");c.set_ylabel("400 − 100 cells (F1 points)")
+    panel(d,"D","Query depth sets the sign at 25,600 UMIs")
+    depth={"common_shallow":64,"fixed_256":256,"fixed_1024":1024,"fixed_2048":2048}
+    g=con[con.budget_umi.eq(25600)&con.query_condition.isin(depth)].assign(query=lambda t:t.query_condition.map(depth))
+    for m in MODELS:
+        x=g[g.model.eq(m)].sort_values("query")
+        contrast(d,x["query"],100*x.delta,np.where(x.delta>0,x.functional_400,x.functional_100),m)
+    d.axhline(0,color="#697a7e",lw=.8);logaxis(d,[64,256,1024,2048])
+    d.axvspan(48,85,color="#e9eeec",zorder=0);d.axvspan(190,340,color="#e9eeec",zorder=0)
+    d.text(64,9.4,"400-cell\ndepth",ha="center",fontsize=6.4,color="#536970")
+    d.text(256,9.4,"100-cell\ndepth",ha="center",fontsize=6.4,color="#536970")
+    d.set_xticks([64,256,1024,2048],["64","256","1k","2k"])
+    d.set_ylim(-15,12);d.set_xlabel("UMIs per query cell");d.set_ylabel("400 − 100 cells (F1 points)")
+    handles,labels=c.get_legend_handles_labels()
+    f.legend(handles,labels,loc="outside lower center",ncol=7,fontsize=6.6,columnspacing=1.1,handlelength=2.2)
     save(f,"2_allocation_and_models")
 
 def economics():
-    z=read("models/dollar_curves.csv");cal=read("controls/extended_calibration.csv").dropna(subset=["raw_read_pairs_per_cell"])
+    z=read("models/robustness_cost_curves.csv");cal=read("controls/extended_calibration.csv").dropna(subset=["raw_read_pairs_per_cell"])
     elig=read("controls/tcell_eligibility.csv").groupby(["donor","min_umi"]).n.sum().unstack()
     f,axes=make();a,b,c,d=axes.flat
     panel(a,"A","Reads needed to reach a molecule depth")
@@ -121,14 +143,18 @@ def economics():
     b.set_xticks(xx,elig.index);b.set_ylabel("Baseline target T cells retained (%)");b.set_ylim(0,120);b.legend(ncol=2,loc="upper left")
     b.set_xlabel("Donor")
     for ax,pool,num in [(c,4096,"C"),(d,7500,"D")]:
-        panel(ax,num,f"$100 designs in the ≥{pool:,}-UMI pool")
-        for model,label,col in [("logistic","Logistic",TEAL),("knn","15-neighbor",RUST)]:
-            for q,mark,style in [(1024,"o","-"),(2048,"^","--")]:
-                x=z[z.eligibility.eq(pool)&z.model.eq(model)&z.query_umi.eq(q)].sort_values("depth")
-                trend(ax,x.depth,x.macro_f1,f"{label}, {q//1024}k query",col,mark,style)
-        logaxis(ax,[32,128,512,2048,4096] if pool==4096 else [32,128,512,2048,7500])
-        ax.set_ylim(.0,.60);ax.set_xlabel("Training UMIs per cell");ax.set_ylabel("Held-out macro-F1")
-        ax.legend(ncol=2,loc="upper left",columnspacing=.65,fontsize=6.7)
+        panel(ax,num,f"$100 designs, ≥{pool:,}-UMI pool")
+        q=z[z.eligibility.eq(pool)&z.query_umi.eq(1024)]
+        ax.axhline(q.chance_prior.mean(),color="#697a7e",ls=":",lw=1.1)
+        for m in MODELS:
+            label,color,style,width=MODELS[m]
+            x=q[q.model.eq(m)].sort_values("depth")
+            ax.plot(x.depth,x.macro_f1,ls=style,color=color,lw=width,marker="o",ms=2.6,label=label)
+        ticks=[32,128,512,2048,4096] if pool==4096 else [32,128,512,2048,7500]
+        logaxis(ax,ticks);ax.set_xticks(ticks,["32","128","512","2k","4k" if pool==4096 else "7.5k"])
+        ax.set_ylim(.0,.50);ax.set_xlabel("Training UMIs per cell");ax.set_ylabel("Held-out macro-F1")
+    handles,labels=c.get_legend_handles_labels()
+    f.legend(handles,labels,loc="outside lower center",ncol=7,fontsize=6.6,columnspacing=1.1,handlelength=2.2)
     save(f,"3_sequencing_cost")
 
 def continuous():

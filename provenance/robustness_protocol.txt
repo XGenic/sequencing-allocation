@@ -1,0 +1,93 @@
+Classifier and query-depth robustness check
+===========================================
+Written 30 November 2026, before any of the comparators below were fit on
+all eight draws. This local protocol has no external registration.
+
+Prior exposure. An exploratory check of draw 1 was run before this protocol was written. It covered 25,600 and 204,800 UMIs on 1,024-UMI queries, plus queries thinned to each arm's own training depth. It fit unwhitened 15-neighbor kNN, the archived whitened kNN and logistic regression. It showed that the archived kNN with 100 cells scores below chance and assigns most query cells to one class. The archived kNN and logistic scores were already public.
+
+Question. Does the reported reversal survive? At 25,600 captured training UMIs on fixed 1,024-UMI queries, logistic regression favors 100 deeper cells and kNN favors 400 shallower cells. Is that a property of the classifier family? Or does it come from a degenerate distance rule, chance-level arms, or the mismatch between training and query depth?
+
+Training designs. These are identical to the archived model-family study. tcell_designs.reference_folds supplies 8 draws × 8 held-out donors, n = 100 and 400 cells, and the six shared budgets: 6,400; 12,800; 25,600; 51,200; 102,400; 204,800. The square-root features, the 1,000-gene selection, the 20 whitened PCs and the logistic settings are unchanged.
+
+Query conditions (the same 1,200 held-out cells per donor):
+  fixed_256, fixed_1024, fixed_2048  archived nested query banks
+  common_shallow  both arms predict queries at budget / 400 UMIs per cell
+                  (the 400-cell arm's training depth)
+  common_deep     both arms predict queries at budget / 100 UMIs per cell
+                  (the 100-cell arm's training depth)
+Depths 256, 1,024 and 2,048 reuse the archived banks. Depths 16, 32, 64, 128 and 512 use exact hypergeometric thinning of the archived 2,048-UMI queries. They form one nested chain (stream 21, seed 90211), shared by all draws and models.
+
+Comparators. No hyperparameter is tuned on held-out donors.
+  logistic           archived primary; must reproduce archived confusions
+  knn_whitened       archived primary kNN; must reproduce archived confusions
+  knn_unwhitened     same rule (15 neighbors, inverse-distance votes, exact
+                     matches vote exclusively) on unwhitened PC scores
+  knn_cosine         same rule with cosine distance on unwhitened PC scores
+  knn_cv             Euclidean on unwhitened PC scores. k is chosen from
+                     {1, 3, 5, 10, 15, 25} by leave-one-training-donor-out
+                     within the training fold (PCA fixed from the full
+                     fold). The criterion is pooled macro-F1 over classes
+                     present in training. Ties go to the smaller k.
+  random_forest      500 trees, max_features sqrt, balanced_subsample class
+                     weights, random_state 20261130, on the 20 PC scores
+  centroid_spearman  simplified SingleR-style rule. Each class centroid is the
+                     mean training profile on the selected genes. Each query
+                     is assigned to the class with the highest Spearman
+                     correlation. Constant query rows get the training
+                     majority class.
+
+Chance baselines, per fold, evaluated analytically:
+  prior    random guessing at the training-fold class frequencies q:
+           mean over 8 classes of 2 p q / (p + q), where p = held-out class frequency
+  uniform  the same with q = 1/8
+
+Recorded per fit: macro-F1, balanced accuracy, the confusion, the share of
+query cells assigned to the most common predicted class, the number of predicted classes,
+both chance values and knn_cv's chosen k.
+
+Decision rules, fixed in advance:
+  Functional arm. Its equal-donor mean macro-F1 is at least 0.03 above the
+    equal-donor mean prior chance. Its donor mean also exceeds that donor's
+    prior chance in at least 7 of 8 donors.
+  Counted preference. |mean 400 - 100| is at least 0.02, at least 7 of 8 donor
+    means agree in sign, and the winning arm is functional.
+  Reversal (model M versus logistic, at one budget and query condition).
+    Both have counted preferences of opposite sign.
+  Primary verdict, at 25,600 UMIs on fixed_1024. "Robust" means a reversal
+    for at least 3 of the 5 new comparators (knn_unwhitened, knn_cosine,
+    knn_cv, random_forest, centroid_spearman). "Partly robust" means 1–2.
+    "Not robust" means 0.
+  Secondary. The same rule at every budget and query condition, plus whether
+    logistic's preference for 100 cells at 25,600 persists on common_shallow
+    and common_deep queries.
+
+Uncertainty follows the existing convention: equal-donor means, donor sign
+counts, draw Monte Carlo SE and leave-one-donor ranges. These describe this
+cohort, not a population.
+
+Addendum: $100 cost designs
+---------------------------
+Written 30 November 2026, after the molecule-budget results above and before
+any comparator below was fit on the cost designs.
+
+Designs. These are the archived $100 designs from the model-family study
+(tcell_designs.priced_folds). They use the ≥4,096 and ≥7,500 UMI eligibility
+pools, 8 draws × 8 held-out donors, and fixed 1,024- and 2,048-UMI queries.
+The archived logistic and kNN confusions must be reproduced exactly. The
+comparators, chance baselines and functional-arm rule are as above.
+
+Claim tested. In the ≥7,500 pool, the deepest affordable design (192 cells ×
+7,500 UMIs) scores below a shallower design at the same $100.
+
+Primary contrast, fixed in advance rather than chosen from the results:
+363 cells × 4,096 UMIs minus 192 cells × 7,500 UMIs, on 1,024-UMI queries.
+4,096 is the deepest design available in the broader pool. For each
+comparator, the penalty counts if the contrast is at least 0.01, at least
+7 of 8 donor means are positive, and the 4,096 design is functional.
+"Robust" means at least 3 of the 5 new comparators. "Partly robust" means
+1–2. "Not robust" means 0.
+
+Descriptive only: the same contrast on 2,048-UMI queries, 2,048 versus
+7,500, each comparator's best tested depth and the depths within one F1
+point of it in both pools. The location of the best depth carries selection
+uncertainty and is not used for the verdict.
