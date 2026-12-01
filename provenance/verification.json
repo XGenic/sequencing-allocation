@@ -1,0 +1,15 @@
+{
+  "release_date": "2026-11-30",
+  "source_archives_checked": 9,
+  "source_bytes": 1923867955,
+  "geo_cell_totals_reconciled": 161764,
+  "analysis_matrices_rebuilt_from_source": 6,
+  "checks": [
+    "Both sets of 7,920 pilot scores audited from cell-type counts",
+    "Original and follow-up summary tables recomputed in isolation and matched",
+    "Cold first-draw refit matched pilot, blood query, extended cost and nonlinear tables",
+    "All 4,608 matched logistic confusion matrices reproduced in the new model experiment",
+    "All 460,800 audited kNN cell predictions agreed with independent scikit-learn voting",
+    "All seven rendered PDF pages inspected and figure-to-result links checked"
+  ]
+}
