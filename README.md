@@ -4,6 +4,8 @@ On the same pancreas queries, changing preprocessing reduced an apparent 34.8-po
 
 **[Read the manuscript](paper/sequencing_allocation.pdf)** · [HTML and figure descriptions](paper/manuscript.html) · [Figure-to-result index](provenance/figure_sources.csv)
 
+The standalone PDF links to the exact Git commit containing its evidence. Those links require repository access while the repository is private. To read offline, open `paper/manuscript.html` in the checkout; its links use the local files. When updating results for a new release, commit the evidence first, update the manuscript’s `evidence-snapshot` link, then rebuild the PDF with `python run.py paper`.
+
 ## Datasets used
 
 | Analysis | Exact public source | Inputs used |

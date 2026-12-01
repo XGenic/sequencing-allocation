@@ -2,6 +2,7 @@
 from html import escape
 from io import BytesIO
 from pathlib import Path
+from urllib.parse import urljoin
 import xml.etree.ElementTree as ET
 import reportlab
 from pypdf import PdfReader,PdfWriter,Transformation
@@ -77,6 +78,13 @@ def render(section,scale,canvas=None):
 
 def main():
     doc=ET.parse(PAPER/"manuscript.html")
+    # The HTML keeps offline paths; a standalone PDF resolves them at the cited evidence commit.
+    snapshot=doc.find(".//a[@id='evidence-snapshot']").attrib["href"]
+    manuscript_url=snapshot.replace("/tree/","/blob/")+"/paper/manuscript.html"
+    for link in doc.findall(".//a[@href]"):
+        href=link.attrib["href"]
+        if not href.startswith("#"):
+            link.set("href",urljoin(manuscript_url,href))
     sections=doc.findall(".//main/section")
     size=next((s for s in [1.0,.99,.98,.97,.96,.95,.94,.93,.92] if min(render(sec,s)[0] for sec in sections)>BOTTOM),None)
     if size is None:raise ValueError([(s.attrib["id"],round(render(s,.92)[0])) for s in sections])
