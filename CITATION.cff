@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint."
+title: "More Cells or Deeper Sequencing? How Preprocessing, Query Depth, and Scoring Change Fixed-Budget Comparisons of Cell-Type References"
+type: software
+authors:
+  - family-names: Gurskiy
+    given-names: Denis
+    affiliation: Independent researcher
+    email: "degurskiy@gmail.com"
+repository-code: "https://github.com/XGenic/sequencing-allocation"
+license: MIT
+date-released: 2026-12-01
+keywords:
+  - single-cell RNA-seq
+  - cell-type classification
+  - sequencing depth
+  - experimental design
+  - benchmarking

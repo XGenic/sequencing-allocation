@@ -84,7 +84,7 @@ def allocation():
         values=[s.loc[(m,n),"macro_f1"] for m in MODELS]
         bars=a.bar(xx+off,values,.36,color=col,label=f"{n} cells")
         a.bar_label(bars,fmt="%.2f",padding=1,fontsize=5.9)
-    a.set_xticks(xx,["Logistic","kNN\nwhitened","kNN\nunwhitened","kNN\ncosine","kNN\nCV k","Random\nforest","Spearman\ncentroid"],fontsize=6.3)
+    a.set_xticks(xx,["Logistic","Whitened\nkNN","Ordinary-PC\nkNN","Cosine\nkNN","CV-kNN","Random\nforest","Spearman\ncentroid"],fontsize=6.3)
     a.set_ylim(0,.31);a.set_ylabel("Held-out macro-F1");a.legend(ncol=3,loc="upper right",columnspacing=.7)
     panel(b,"B","Logistic macro-F1 on the molecule grid")
     b.grid(False);pal=LinearSegmentedColormap.from_list("allocation",["#f3f4ed","#aed5ca","#23737d","#103f56"])
@@ -163,7 +163,7 @@ def economics():
     panel(b,"B","Depth eligibility changes the donor pool");xx=np.arange(len(elig))
     for minumi,col,off in [(4096,TEAL,-.17),(7500,RUST,.17)]:
         b.bar(xx+off,100*elig[minumi]/elig[0],width=.31,color=col,label=f"≥{minumi:,} UMIs")
-    b.set_xticks(xx,elig.index);b.set_ylabel("Baseline target T cells retained (%)");b.set_ylim(0,120);b.legend(ncol=2,loc="upper left")
+    b.set_xticks(xx,elig.index);b.set_ylabel("Baseline target T cells retained (%)");b.set_ylim(0,120);b.set_yticks(range(0,101,20));b.legend(ncol=2,loc="upper left")
     b.set_xlabel("Donor")
     panel(c,"C","Logistic F1 by subtype at $100")
     classes=read("models/cost_class_f1.csv").query("model == 'logistic' and query_umi == 1024")

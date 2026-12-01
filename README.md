@@ -1,10 +1,10 @@
-# How preprocessing and scoring change comparisons of cells versus sequencing depth
+# More Cells or Deeper Sequencing? How Preprocessing, Query Depth, and Scoring Change Fixed-Budget Comparisons of Cell-Type References
 
 On the same pancreas queries, changing preprocessing reduced an apparent 34.8-point allocation gap to 2.4 points. In two T-cell cohorts at 204,800 training UMIs and 1,024-UMI queries, five classifiers improved both macro-F1 and overall accuracy with 400 rather than 100 reference cells. Class-balanced logistic regression instead gained macro-F1 and lost accuracy. The classifier, query depth and types included in the score all matter.
 
 **[Read the manuscript](paper/sequencing_allocation.pdf)** · [HTML and figure descriptions](paper/manuscript.html) · [Figure-to-result index](provenance/figure_sources.csv)
 
-The standalone PDF links to the exact Git commit containing its evidence. Those links require repository access while the repository is private. To read offline, open `paper/manuscript.html` in the checkout; its links use the local files. When updating results for a new release, commit the evidence first, update the manuscript’s `evidence-snapshot` link, then rebuild the PDF with `python run.py paper`.
+The standalone PDF links to the exact Git commit containing its evidence. For offline reading, open `paper/manuscript.html` in the checkout to follow links to local files. Edit the manuscript in that HTML file and run `python run.py paper` to rebuild the PDF with the supplied vector figures and Typst’s embedded fonts. When updating results for a new release, commit the evidence first, update the manuscript’s `evidence-snapshot` link, then rebuild the PDF.
 
 ## Datasets used
 
@@ -63,14 +63,16 @@ In Kotliarov, 16/20 donors met the six-type/400-cell rule at ≥1,024 native UMI
 
 After installing the dependencies, all classifier fits run offline from the included matrices, including the supplemental donor and lower-threshold query inputs.
 
+**Python version.** The pinned requirements need **Python 3.12**: `numpy==1.26.4`, `scipy==1.13.0`, `scikit-learn==1.4.2` and `numba==0.60.0` have no Python 3.13 builds, so `pip install -r requirements.txt` fails on newer interpreters. `python run.py verify` uses only the standard library and runs on Python 3.11 or later.
+
 ```shell
 git clone https://github.com/XGenic/sequencing-allocation.git
 cd sequencing-allocation
 python run.py verify
-python -m venv .venv
+python3.12 -m venv .venv
 ```
 
-Activate the environment with `source .venv/bin/activate` on macOS or Linux, or `.\.venv\Scripts\Activate.ps1` in Windows PowerShell. Then run the following commands from the repository root.
+On Windows, create the environment with `py -3.12 -m venv .venv` instead. Activate it with `source .venv/bin/activate` on macOS or Linux, or `.\.venv\Scripts\Activate.ps1` in Windows PowerShell. Then run the following commands from the repository root.
 
 ```shell
 python -m pip install -r requirements.txt
@@ -151,3 +153,7 @@ To rebuild the independent seventh matrix from the authors’ Figshare files, in
 Macro-F1 weights donors equally after averaging draws. One F1 point is 0.01. Training-prior chance is fold-specific: about 0.117 in the original eight-type analysis and 0.153–0.159 across the six-class cohort/arm means. Each arm must exceed its mean prior by at least 0.03 and beat its donor prior in seven of eight donors. A counted preference additionally requires a two-point mean gap and seven concordant donor signs. Pancreas budgets count raw reads. Blood budgets thin captured UMIs, not sequencing reads. Dollar estimates use a separate 10x read-pair calibration.
 
 The original low-budget predictions, marker masking, rare-class coverage, differential-expression sensitivity tests and alternative cost assumptions are retained in the [allocation report](supplement/allocation_studies.html) and [control report](supplement/control_studies.html). The final model test used the fixed [model protocol](provenance/model_protocol.txt). The [review notes](provenance/review_notes.md) identify which earlier interpretations changed.
+
+## License and citation
+
+Code (`run.py`, `analysis/`) is released under the [MIT License](LICENSE). The manuscript, figures, result tables, protocols and documentation are released under [CC BY 4.0](LICENSE-DATA.md). The inputs under `data/` derive from third-party public datasets and keep their original terms. Citation metadata is in [`CITATION.cff`](CITATION.cff).

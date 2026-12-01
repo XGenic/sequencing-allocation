@@ -1,4 +1,5 @@
 {
+  "scope": "Baseline audit of the initial 30 November 2026 release (seven-page manuscript). It is not updated for the later external replication, review sensitivities or follow-up studies, which run.py audit and run.py reproduce check against the archived confusions.",
   "release_date": "2026-11-30",
   "source_archives_checked": 9,
   "source_bytes": 1923867955,

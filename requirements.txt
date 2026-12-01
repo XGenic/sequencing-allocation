@@ -11,5 +11,4 @@ scikit-misc==0.5.1
 umap-learn==0.5.7
 h5py==3.12.1
 pydeseq2==0.4.12
-reportlab==4.4.9
-pypdf==6.10.0
+typst==0.15.2
