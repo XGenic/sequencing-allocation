@@ -106,6 +106,19 @@ def audit(root):
     subprocess.run([sys.executable,"-B","-c","from model_diagnostic import summarize; summarize()"],
                    check=True,cwd=root/"analysis",env=ENV)
     call(root,"classifier_robustness.py","--summarize-only")
+    call(root,"matched_queries.py")
+    call(root,"cost_sensitivity.py")
+    call(root,"replicate_tcells.py","--summarize-only")
+    call(root,"review_metrics.py")
+    call(root,"blood_pipeline_sensitivity.py","--audit-only")
+    call(root,"ninth_donor.py","--summarize-only")
+    call(root,"cost_query_depth.py","--summarize-only")
+    call(root,"class_weight_sensitivity.py","--summarize-only")
+    call(root,"blood_depth_controls.py","--summarize-only")
+    call(root,"replication_effects.py")
+    call(root,"lower_threshold.py","--summarize-only")
+    call(root,"stratified_training.py","--summarize-only")
+    call(root,"larger_budget.py","--summarize-only")
 
 def isolated(check,workers):
     cache=ROOT/".cache";cache.mkdir(exist_ok=True)
@@ -117,7 +130,9 @@ def isolated(check,workers):
         shutil.copytree(ROOT/"results",root/"results",dirs_exist_ok=True,ignore=omit)
         if check=="audit":
             audit(root)
-            for stage in ("allocation","controls","models"):
+            for stage in ("allocation","controls","models","replication","review_metrics","pipeline_sensitivity",
+                          "ninth_donor","cost_query_depth","class_weight_sensitivity","blood_depth_controls",
+                          "replication_effects","lower_threshold","stratified_training","larger_budget"):
                 for table in (root/"results"/stage).glob("*.csv"):compare_tables(table,ROOT/"results"/stage/table.name)
             print("All corresponding summary tables match the checked-in results.",flush=True)
             return
@@ -136,6 +151,9 @@ def isolated(check,workers):
 
 def reproduce(dest,workers):
     fresh(dest)
+    # Pre-cap inventory is an extraction input to the offline cost analysis.
+    inventory=Path("results/controls/tcell_eligibility.csv")
+    shutil.copy(ROOT/inventory,dest/inventory)
     call(dest,"experiment.py")
     call(dest,"experiment.py","--unwhitened")
     call(dest,"calibrate_allocation.py")
@@ -144,13 +162,26 @@ def reproduce(dest,workers):
                       ("pan_hvg",["pearson","--workers",workers]),("blood_queries",["--workers",workers]),
                       ("extended_cost",["--workers",workers]),("paired_de",["--workers",1]),("paired_recovery",[]),
                       ("model_family",["--workers",workers]),("model_diagnostic",["--workers",workers]),
-                      ("classifier_robustness",["--workers",workers])]:
+                      ("classifier_robustness",["--workers",workers]),("replicate_tcells",["--workers",workers]),
+                      ("blood_pipeline_sensitivity",["--workers",workers]),("ninth_donor",[]),("cost_query_depth",[]),
+                      ("class_weight_sensitivity",[]),("blood_depth_controls",["--workers",workers]),("lower_threshold",[]),
+                      ("stratified_training",["--workers",workers]),("larger_budget",["--workers",workers])]:
         call(dest,name+".py",*args)
     audit(dest)
     for key in ("pilot/fold_scores.csv","ordinary_pca/fold_scores.csv","allocation/pan_budget_summary.csv",
                 "controls/query_crossovers.csv","controls/paired_recovery_summary.csv","models/contrasts.csv","models/dollar_curves.csv",
-                "models/robustness_contrasts.csv","models/robustness_cost_contrasts.csv"):
+                "models/robustness_contrasts.csv","models/robustness_cost_contrasts.csv",
+                "models/matched_query_contrasts.csv","models/matched_query_changes.csv","models/matched_review_oracle.csv",
+                "models/cost_class_f1.csv","models/cost_class_decomposition.csv","models/cost_cohort_mix.csv",
+                "models/cost_training_coverage.csv","models/cost_saturation_designs.csv",
+                "replication/contrasts.csv","replication/policy_changes.csv",
+                "replication/arms.csv","replication/donor_contrasts.csv","review_metrics/contrasts.csv",
+                "review_metrics/class_f1.csv","pipeline_sensitivity/contrasts.csv","ninth_donor/contrasts.csv",
+                "cost_query_depth/contrasts.csv","class_weight_sensitivity/contrasts.csv"):
         compare_tables(dest/"results"/key,ROOT/"results"/key)
+    for stage in ("blood_depth_controls","replication_effects","lower_threshold","stratified_training","larger_budget"):
+        for table in (ROOT/"results"/stage).glob("*.csv"):
+            compare_tables(dest/"results"/stage/table.name,table)
     call(dest,"publication_figures.py");call(dest,"render_paper.py")
     print("Rebuilt analyses and manuscript in",dest,flush=True)
 
@@ -176,6 +207,8 @@ def rebuild_data(dest):
             x,y=sparse.load_npz(path),sparse.load_npz(orig)
             assert x.shape==y.shape and (x!=y).nnz==0,path
     for path in (dest/"data").rglob("*.csv"):compare_tables(path,ROOT/"data"/path.relative_to(dest/"data"))
+    inventory=Path("results/controls/tcell_eligibility.csv")
+    compare_tables(dest/inventory,ROOT/inventory)
     print("All six matrices and their cell/gene tables agree with the archived source rebuild.",flush=True)
 
 def main():

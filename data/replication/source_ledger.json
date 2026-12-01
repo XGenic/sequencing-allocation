@@ -1,0 +1,136 @@
+{
+  "article": "https://doi.org/10.1038/s41591-020-0769-8",
+  "dataset": "https://doi.org/10.35092/yhjc.11349761.v1",
+  "figshare_record": "https://api.figshare.com/v2/articles/11349761/versions/1",
+  "attribution": "Kotliarov Y, Mul\u00e9 MP, Martins A, Sparks R, Tsang JS (2020), NIH Figshare, version 1.",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "source_files": {
+    "20706645": {
+      "filename": "H1_day0_scranNorm_adtbatchNorm_dist_clustered_TSNE_labels.rds",
+      "url": "https://ndownloader.figshare.com/files/20706645",
+      "bytes": 591964106,
+      "figshare_md5": "ff73425696b4603e6a008414a888e6d2",
+      "sha256": "bae61df51141567b246d21727d47b33a47165bbfaeb7e9e3816528dec4ccaeb9"
+    },
+    "20706633": {
+      "filename": "clustree_node_labels_withCellTypeLabels.txt",
+      "url": "https://ndownloader.figshare.com/files/20706633",
+      "bytes": 1515,
+      "figshare_md5": "ba0e47f34e09178590aceeea480b7226",
+      "sha256": "5bab99546568ec22ad715f3dd14b1342916460708a02741325a0034ec403a8c7"
+    }
+  },
+  "author_workflow": {
+    "normalization": "https://github.com/niaid/baseline/blob/9ac8aa781ed73b509e1410f147f6799e9a77da86/citeseq/R/dsbnorm_prot_scrannorm_rna.R",
+    "fine_labels": "https://github.com/niaid/baseline/blob/9ac8aa781ed73b509e1410f147f6799e9a77da86/citeseq/R/clustree_labels.r",
+    "subject_field": "https://github.com/niaid/baseline/blob/9ac8aa781ed73b509e1410f147f6799e9a77da86/citeseq/R/sig_scores_calc_by_cluster.r"
+  },
+  "source": "Human baseline PBMC CITE-seq; 20 healthy participants selected by subsequent vaccine response. Only author-filtered day-0 singlets; original expression and annotation files unchanged.",
+  "assay": "Seurat v2 h1@raw.data original RNA UMI counts, not @data, @scale.data or assay$CITE. All stored values verified finite, nonnegative, integer-valued before int32 conversion. All raw feature names/order retained; no gene filtering or renormalization.",
+  "alignment": "Unique meta.data row names equal barcode_check; each matched to raw.data column name. Every one of the 53,201 aligned row sums equals both nUMI and total_counts. Other raw barcodes have no final author metadata and are never used.",
+  "raw_counts_shape_cells_genes": [
+    419967,
+    32738
+  ],
+  "raw_stored_entries": 175080321,
+  "annotation": "p3_dist_3 from author ADT clusters matches K3 via clustree table. sampleid is donor; timepoint is d0; joint_classification_global is SNG_Singlet.",
+  "type_mapping": {
+    "CD4+ Naive T": "CD4 Naive",
+    "CD4+ Central/Transitional Memory T": "CD4 TCM",
+    "CD4+ TEMRA/ Effector Memory T": "CD4 TEM",
+    "CD8+ Naive T": "CD8 Naive",
+    "CD8+ Central/ Transitional Memory T": "CD8 TCM",
+    "CD8+ TEMRA/ Effector Memory T": "CD8 TEM"
+  },
+  "type_order": [
+    "CD4 Naive",
+    "CD4 TCM",
+    "CD4 TEM",
+    "CD8 Naive",
+    "CD8 TCM",
+    "CD8 TEM"
+  ],
+  "excluded_labels": "All other labels excluded; no imputation.",
+  "sampling": "Require >=2048 RNA UMIs and mapped fine type. Donor requires >=400 such cells and all six types. First eight eligible donor IDs in ascending lexicographic order, or all if fewer. Within donor, select all up to 1200; above cap, NumPy default_rng(614029), one shared RNG, label-blind choice without replacement in donor order; final rows in source raw barcode order.",
+  "num_source_donors": 20,
+  "eligible_donors": [
+    "200",
+    "201",
+    "229",
+    "245",
+    "250",
+    "256",
+    "261",
+    "268",
+    "279"
+  ],
+  "selected_donors": [
+    "200",
+    "201",
+    "229",
+    "245",
+    "250",
+    "256",
+    "261",
+    "268"
+  ],
+  "inventory_definitions": {
+    "annotated": "final day-0 author-annotated singlet",
+    "at_depth": ">=2048 raw RNA UMIs",
+    "target": "one of six mapped fine labels at any depth",
+    "candidate": "target AND at_depth",
+    "panel": "retained after donor selection and cell cap"
+  },
+  "annotated_rna_totals": {
+    "cells": 53201,
+    "sum_umi": 113803631,
+    "mean_umi": 2139.125787109265,
+    "median_umi": 2015.0,
+    "min_umi": 601,
+    "max_umi": 6375
+  },
+  "target_rna_totals": {
+    "cells": 29812,
+    "sum_umi": 63357143,
+    "mean_umi": 2125.2228297329934,
+    "median_umi": 2097.0,
+    "min_umi": 601,
+    "max_umi": 6354
+  },
+  "candidate_rna_totals": {
+    "cells": 15955,
+    "sum_umi": 41098412,
+    "mean_umi": 2575.8954559699155,
+    "median_umi": 2466.0,
+    "min_umi": 2048,
+    "max_umi": 6354
+  },
+  "retained_rna_totals": {
+    "cells": 5741,
+    "sum_umi": 14742485,
+    "mean_umi": 2567.929803170179,
+    "median_umi": 2463.0,
+    "min_umi": 2048,
+    "max_umi": 6261
+  },
+  "counts_shape_cells_genes": [
+    5741,
+    32738
+  ],
+  "counts_nnz": 4544206,
+  "rebuild": {
+    "command": "uv run --no-project --python /usr/bin/python3.12 --with-requirements requirements.txt python -B analysis/prepare_replication.py --output .cache/replication-rebuild",
+    "dependencies": "Python 3.12; pinned requirements.txt; base Rscript on PATH (used R 4.3.3, no Seurat or Matrix package needed). Author files cached in .cache/replication/."
+  },
+  "output_sha256": {
+    "cells.csv": "1bb4bd25c946f0f503eb66db42057f677346322659713fec1293f03ee36e3acc",
+    "genes.csv": "1d9bf8feda5c5123f86e641322eb6099f1cf0552811c3da640d87ab08b6fe970",
+    "counts.npz": "d392d4b912419070100f4539a9397c1b09b7e9c8201aaa45458795017d0575d4",
+    "donor_inventory.csv": "8379a6255cf82b97105c4e989a43c589b630ff9324a4a311cfe707f950a710ec",
+    "batch_inventory.csv": "4b166db4b9556b0123aa1c2a30b050bc3d50e032a896d9944ffb932156689f7a",
+    "baseline_inventory.csv": "80845040d3c0808b970091fd28d4ae48085b6b60241ac76fe7dbdd421f217748"
+  }
+}

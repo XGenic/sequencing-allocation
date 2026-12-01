@@ -1,0 +1,41 @@
+cohort,n,subtype,folds,mean_train_cells,min_train_cells,max_train_cells,folds_absent,query_donors,query_donors_with_1_to_10,min_query_cells,max_query_cells,in_sparse_set
+hao_eight,100,CD4 Naive,64,26.046875,15,33,0,8,0,230,377,False
+hao_eight,100,CD4 TCM,64,20.65625,14,28,0,8,0,162,408,False
+hao_eight,100,CD4 TEM,64,6.53125,2,11,0,8,0,32,116,True
+hao_eight,100,CD8 Naive,64,14.953125,5,24,0,8,0,124,272,False
+hao_eight,100,CD8 TCM,64,3.96875,1,7,0,8,0,32,113,True
+hao_eight,100,CD8 TEM,64,19.15625,11,28,0,8,0,67,450,False
+hao_eight,100,MAIT,64,5.390625,3,8,0,8,1,7,139,True
+hao_eight,100,Treg,64,3.296875,1,8,0,8,0,11,101,True
+hao_eight,400,CD4 Naive,64,104.515625,80,124,0,8,0,230,377,False
+hao_eight,400,CD4 TCM,64,84.765625,65,107,0,8,0,162,408,False
+hao_eight,400,CD4 TEM,64,27.453125,15,40,0,8,0,32,116,True
+hao_eight,400,CD8 Naive,64,62.875,49,74,0,8,0,124,272,False
+hao_eight,400,CD8 TCM,64,17.828125,10,24,0,8,0,32,113,True
+hao_eight,400,CD8 TEM,64,73.859375,53,100,0,8,0,67,450,False
+hao_eight,400,MAIT,64,14.890625,5,22,0,8,1,7,139,True
+hao_eight,400,Treg,64,13.8125,6,22,0,8,0,11,101,True
+hao_six,100,CD4 Naive,64,28.046875,15,37,0,8,0,230,377,False
+hao_six,100,CD4 TCM,64,24.296875,17,32,0,8,0,162,408,False
+hao_six,100,CD4 TEM,64,5.78125,1,9,0,8,0,32,116,True
+hao_six,100,CD8 Naive,64,18.484375,9,27,0,8,0,124,272,False
+hao_six,100,CD8 TCM,64,5.015625,0,9,1,8,0,32,113,True
+hao_six,100,CD8 TEM,64,18.375,10,25,0,8,0,67,450,False
+hao_six,400,CD4 Naive,64,109.890625,89,126,0,8,0,230,377,False
+hao_six,400,CD4 TCM,64,100.296875,72,116,0,8,0,162,408,False
+hao_six,400,CD4 TEM,64,25.84375,13,37,0,8,0,32,116,True
+hao_six,400,CD8 Naive,64,68.0,46,80,0,8,0,124,272,False
+hao_six,400,CD8 TCM,64,20.28125,11,31,0,8,0,32,113,True
+hao_six,400,CD8 TEM,64,75.6875,53,98,0,8,0,67,450,False
+kotliarov_six,100,CD4 Naive,64,32.75,24,41,0,8,0,69,467,False
+kotliarov_six,100,CD4 TCM,64,39.59375,29,48,0,8,0,160,427,False
+kotliarov_six,100,CD4 TEM,64,1.640625,0,3,3,8,7,1,41,True
+kotliarov_six,100,CD8 Naive,64,13.1875,6,17,0,8,0,42,201,False
+kotliarov_six,100,CD8 TCM,64,8.328125,2,16,0,8,0,17,176,True
+kotliarov_six,100,CD8 TEM,64,4.5,1,7,0,8,2,4,55,False
+kotliarov_six,400,CD4 Naive,64,128.9375,103,147,0,8,0,69,467,False
+kotliarov_six,400,CD4 TCM,64,155.484375,133,176,0,8,0,160,427,False
+kotliarov_six,400,CD4 TEM,64,6.59375,2,11,0,8,7,1,41,True
+kotliarov_six,400,CD8 Naive,64,62.265625,46,83,0,8,0,42,201,False
+kotliarov_six,400,CD8 TCM,64,33.046875,18,49,0,8,0,17,176,True
+kotliarov_six,400,CD8 TEM,64,13.671875,5,21,0,8,2,4,55,False

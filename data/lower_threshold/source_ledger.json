@@ -1,0 +1,59 @@
+{
+  "article": "https://doi.org/10.1038/s41591-020-0769-8",
+  "dataset": "https://doi.org/10.35092/yhjc.11349761.v1",
+  "figshare_record": "https://api.figshare.com/v2/articles/11349761/versions/1",
+  "attribution": "Kotliarov Y, Mul\u00e9 MP, Martins A, Sparks R, Tsang JS (2020), NIH Figshare, version 1.",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "source": "Human baseline PBMC CITE-seq; 20 healthy participants selected by subsequent vaccine response. Only author-filtered day-0 singlets; original expression and annotation files unchanged.",
+  "assay": "Seurat v2 h1@raw.data original RNA UMI counts, not @data, @scale.data or assay$CITE. All stored values verified finite, nonnegative, integer-valued before int32 conversion. All raw feature names/order retained; no gene filtering or renormalization.",
+  "annotation": "p3_dist_3 from author ADT clusters matches K3 via clustree table. sampleid is donor; timepoint is d0; joint_classification_global is SNG_Singlet.",
+  "type_mapping": {
+    "CD4+ Naive T": "CD4 Naive",
+    "CD4+ Central/Transitional Memory T": "CD4 TCM",
+    "CD4+ TEMRA/ Effector Memory T": "CD4 TEM",
+    "CD8+ Naive T": "CD8 Naive",
+    "CD8+ Central/ Transitional Memory T": "CD8 TCM",
+    "CD8+ TEMRA/ Effector Memory T": "CD8 TEM"
+  },
+  "analysis": "Retrospective query-only extension, not a change to the frozen training panel or original protocol.",
+  "source_files": {
+    "20706645": {
+      "filename": "H1_day0_scranNorm_adtbatchNorm_dist_clustered_TSNE_labels.rds",
+      "url": "https://ndownloader.figshare.com/files/20706645",
+      "bytes": 591964106,
+      "figshare_md5": "ff73425696b4603e6a008414a888e6d2",
+      "sha256": "bae61df51141567b246d21727d47b33a47165bbfaeb7e9e3816528dec4ccaeb9"
+    },
+    "20706633": {
+      "filename": "clustree_node_labels_withCellTypeLabels.txt",
+      "url": "https://ndownloader.figshare.com/files/20706633",
+      "bytes": 1515,
+      "figshare_md5": "ba0e47f34e09178590aceeea480b7226",
+      "sha256": "5bab99546568ec22ad715f3dd14b1342916460708a02741325a0034ec403a8c7"
+    }
+  },
+  "original_source_ledger_sha256": "aab8525a4e272944e88533f4dc02b408508575a803c757c138cb02cd2abbc2e3",
+  "gene_axis": "data/replication/genes.csv",
+  "gene_axis_sha256": "1d9bf8feda5c5123f86e641322eb6099f1cf0552811c3da640d87ab08b6fe970",
+  "selection": "Metadata contains all author-filtered day-0 singlets with one of the six mapped labels, with no additional UMI filter or donor/type/cell cap. Source raw barcode order. Native RNA totals match both author total_counts and nUMI for all annotated singlets.",
+  "matrix_rows": "mapped_cells.csv.gz rows with umi >= 1024 AND frozen == False, in file order, all genes in shared gene order. Entries are native integer RNA counts, NOT normalized or thinned. Frozen barcodes and raw counts were checked exactly against the original panel and are not duplicated here.",
+  "rebuild": "python -B analysis/lower_threshold_prepare.py --output NEW_DIR (pinned Python environment; base Rscript on PATH; same verified Figshare cache as prepare_replication.py)",
+  "annotated_singlets": 53201,
+  "mapped_cells": 29812,
+  "donors": 20,
+  "frozen_cells": 5741,
+  "additional_cells": 22940,
+  "counts_shape_cells_genes": [
+    22940,
+    32738
+  ],
+  "counts_nnz": 15664620,
+  "total_additional_native_umi": 47689120,
+  "output_sha256": {
+    "mapped_cells.csv.gz": "916696b433f33bf3a821e9a8112fce4f4e0031f2a5176439f0f07f49442ab2e6",
+    "additional_counts.npz": "92bc023b3b4ba1e7c40d6b6789b5ce3b6e6eaeea306e78f3e2b25c6ec3e07f61"
+  }
+}

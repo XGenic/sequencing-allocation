@@ -1,0 +1,4 @@
+min_native_umi,donors,cells,donors_six_types,donors_at_least_400,donors_pass_both,donors_any_native_absence,donors_losing_any_type_to_depth,donors_full_native_but_missing_at_depth,donors_size_only_failure,donors_types_only_failure,donors_both_failures
+0,20,29812,16,20,16,4,0,0,0,4,0
+1024,20,28681,16,20,16,4,0,0,0,4,0
+2048,20,15955,10,19,9,4,7,6,1,10,0

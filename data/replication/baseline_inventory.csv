@@ -1,0 +1,441 @@
+donor,cluster,annotated,at_depth,target,candidate,panel,K3,source_label,cell_type
+200,0,497,250,497,250,250,C0.0.0,CD4+ Naive T,CD4 Naive
+200,1,428,222,428,222,222,C1.0.0,CD4+ Central/Transitional Memory T,CD4 TCM
+200,2,273,147,0,0,0,C2.0.0,Classical Monocytes,
+200,3,324,201,324,201,201,C6.0.0,CD8+ Naive T,CD8 Naive
+200,4,119,10,0,0,0,C5.0.0,CD16++ NK,
+200,5,211,18,0,0,0,C3.0.0,Transitional B cells,
+200,6,138,27,138,27,27,C4.0.0,CD8+ Central/ Transitional Memory T,CD8 TCM
+200,7,142,14,142,14,14,C4.0.1,CD8+ TEMRA/ Effector Memory T,CD8 TEM
+200,8,95,16,0,0,0,C7.0.0,Unconventional T CD161+/CD3+,
+200,9,100,33,0,0,0,C7.0.1,Unconventional T CD161hi/CD3+/CD8+,
+200,10,50,44,0,0,0,C8.0.0,Non-classical Monocytes,
+200,11,127,9,127,9,9,C1.1.0,CD4+ TEMRA/ Effector Memory T,CD4 TEM
+200,12,58,41,0,0,0,C3.1.0,Switched B cells,
+200,13,42,34,0,0,0,C3.0.1,Unswitched B cells,
+200,14,37,36,0,0,0,C2.1.0,mDC,
+200,15,216,9,0,0,0,C4.0.2,NKT-like (CD56+/CD3+),
+200,16,23,22,0,0,0,C9.0.0,pDC,
+200,17,18,6,0,0,0,C5.0.1,CD56hi/CD16lo NK,
+200,18,3,2,0,0,0,C0.1.0,Double Negative T,
+200,19,23,12,0,0,0,C4.0.3,CD8+ CD103+ T,
+200,20,9,4,0,0,0,C2.0.1,IgA+ Monocytes,
+200,21,7,5,0,0,0,C2.0.2,HSC,
+201,0,543,346,543,346,346,C0.0.0,CD4+ Naive T,CD4 Naive
+201,1,422,317,422,317,317,C1.0.0,CD4+ Central/Transitional Memory T,CD4 TCM
+201,2,161,112,0,0,0,C2.0.0,Classical Monocytes,
+201,3,219,187,219,187,187,C6.0.0,CD8+ Naive T,CD8 Naive
+201,4,226,11,0,0,0,C5.0.0,CD16++ NK,
+201,5,157,8,0,0,0,C3.0.0,Transitional B cells,
+201,6,56,25,56,25,25,C4.0.0,CD8+ Central/ Transitional Memory T,CD8 TCM
+201,7,49,10,49,10,10,C4.0.1,CD8+ TEMRA/ Effector Memory T,CD8 TEM
+201,8,24,12,0,0,0,C7.0.0,Unconventional T CD161+/CD3+,
+201,9,50,25,0,0,0,C7.0.1,Unconventional T CD161hi/CD3+/CD8+,
+201,10,11,11,0,0,0,C8.0.0,Non-classical Monocytes,
+201,11,17,9,17,9,9,C1.1.0,CD4+ TEMRA/ Effector Memory T,CD4 TEM
+201,12,42,29,0,0,0,C3.1.0,Switched B cells,
+201,13,74,54,0,0,0,C3.0.1,Unswitched B cells,
+201,14,8,8,0,0,0,C2.1.0,mDC,
+201,15,4,0,0,0,0,C4.0.2,NKT-like (CD56+/CD3+),
+201,16,10,10,0,0,0,C9.0.0,pDC,
+201,17,12,5,0,0,0,C5.0.1,CD56hi/CD16lo NK,
+201,18,18,12,0,0,0,C0.1.0,Double Negative T,
+201,19,12,11,0,0,0,C4.0.3,CD8+ CD103+ T,
+201,20,6,3,0,0,0,C2.0.1,IgA+ Monocytes,
+201,21,3,1,0,0,0,C2.0.2,HSC,
+205,0,768,477,768,477,0,C0.0.0,CD4+ Naive T,CD4 Naive
+205,1,654,441,654,441,0,C1.0.0,CD4+ Central/Transitional Memory T,CD4 TCM
+205,2,525,348,0,0,0,C2.0.0,Classical Monocytes,
+205,3,763,606,763,606,0,C6.0.0,CD8+ Naive T,CD8 Naive
+205,4,365,69,0,0,0,C5.0.0,CD16++ NK,
+205,5,206,25,0,0,0,C3.0.0,Transitional B cells,
+205,6,230,101,230,101,0,C4.0.0,CD8+ Central/ Transitional Memory T,CD8 TCM
+205,7,101,15,101,15,0,C4.0.1,CD8+ TEMRA/ Effector Memory T,CD8 TEM
+205,8,444,141,0,0,0,C7.0.0,Unconventional T CD161+/CD3+,
+205,9,274,186,0,0,0,C7.0.1,Unconventional T CD161hi/CD3+/CD8+,
+205,10,115,113,0,0,0,C8.0.0,Non-classical Monocytes,
+205,11,0,0,0,0,0,C1.1.0,CD4+ TEMRA/ Effector Memory T,CD4 TEM
+205,12,78,63,0,0,0,C3.1.0,Switched B cells,
+205,13,120,80,0,0,0,C3.0.1,Unswitched B cells,
+205,14,31,28,0,0,0,C2.1.0,mDC,
+205,15,2,0,0,0,0,C4.0.2,NKT-like (CD56+/CD3+),
+205,16,28,28,0,0,0,C9.0.0,pDC,
+205,17,19,9,0,0,0,C5.0.1,CD56hi/CD16lo NK,
+205,18,19,5,0,0,0,C0.1.0,Double Negative T,
+205,19,16,10,0,0,0,C4.0.3,CD8+ CD103+ T,
+205,20,17,11,0,0,0,C2.0.1,IgA+ Monocytes,
+205,21,13,11,0,0,0,C2.0.2,HSC,
+207,0,865,310,865,310,0,C0.0.0,CD4+ Naive T,CD4 Naive
+207,1,391,242,391,242,0,C1.0.0,CD4+ Central/Transitional Memory T,CD4 TCM
+207,2,304,162,0,0,0,C2.0.0,Classical Monocytes,
+207,3,384,185,384,185,0,C6.0.0,CD8+ Naive T,CD8 Naive
+207,4,321,13,0,0,0,C5.0.0,CD16++ NK,
+207,5,115,11,0,0,0,C3.0.0,Transitional B cells,
+207,6,79,24,79,24,0,C4.0.0,CD8+ Central/ Transitional Memory T,CD8 TCM
+207,7,64,6,64,6,0,C4.0.1,CD8+ TEMRA/ Effector Memory T,CD8 TEM
+207,8,48,13,0,0,0,C7.0.0,Unconventional T CD161+/CD3+,
+207,9,83,32,0,0,0,C7.0.1,Unconventional T CD161hi/CD3+/CD8+,
+207,10,61,58,0,0,0,C8.0.0,Non-classical Monocytes,
+207,11,2,0,2,0,0,C1.1.0,CD4+ TEMRA/ Effector Memory T,CD4 TEM
+207,12,15,8,0,0,0,C3.1.0,Switched B cells,
+207,13,11,7,0,0,0,C3.0.1,Unswitched B cells,
+207,14,18,18,0,0,0,C2.1.0,mDC,
+207,15,2,1,0,0,0,C4.0.2,NKT-like (CD56+/CD3+),
+207,16,41,37,0,0,0,C9.0.0,pDC,
+207,17,11,3,0,0,0,C5.0.1,CD56hi/CD16lo NK,
+207,18,7,2,0,0,0,C0.1.0,Double Negative T,
+207,19,6,4,0,0,0,C4.0.3,CD8+ CD103+ T,
+207,20,22,9,0,0,0,C2.0.1,IgA+ Monocytes,
+207,21,5,1,0,0,0,C2.0.2,HSC,
+209,0,828,526,828,526,0,C0.0.0,CD4+ Naive T,CD4 Naive
+209,1,235,147,235,147,0,C1.0.0,CD4+ Central/Transitional Memory T,CD4 TCM
+209,2,597,407,0,0,0,C2.0.0,Classical Monocytes,
+209,3,310,207,310,207,0,C6.0.0,CD8+ Naive T,CD8 Naive
+209,4,224,31,0,0,0,C5.0.0,CD16++ NK,
+209,5,245,42,0,0,0,C3.0.0,Transitional B cells,
+209,6,83,36,83,36,0,C4.0.0,CD8+ Central/ Transitional Memory T,CD8 TCM
+209,7,74,24,74,24,0,C4.0.1,CD8+ TEMRA/ Effector Memory T,CD8 TEM
+209,8,141,72,0,0,0,C7.0.0,Unconventional T CD161+/CD3+,
+209,9,88,66,0,0,0,C7.0.1,Unconventional T CD161hi/CD3+/CD8+,
+209,10,33,31,0,0,0,C8.0.0,Non-classical Monocytes,
+209,11,1,0,1,0,0,C1.1.0,CD4+ TEMRA/ Effector Memory T,CD4 TEM
+209,12,18,16,0,0,0,C3.1.0,Switched B cells,
+209,13,49,34,0,0,0,C3.0.1,Unswitched B cells,
+209,14,5,3,0,0,0,C2.1.0,mDC,
+209,15,10,4,0,0,0,C4.0.2,NKT-like (CD56+/CD3+),
+209,16,9,8,0,0,0,C9.0.0,pDC,
+209,17,13,10,0,0,0,C5.0.1,CD56hi/CD16lo NK,
+209,18,20,5,0,0,0,C0.1.0,Double Negative T,
+209,19,8,5,0,0,0,C4.0.3,CD8+ CD103+ T,
+209,20,15,10,0,0,0,C2.0.1,IgA+ Monocytes,
+209,21,3,1,0,0,0,C2.0.2,HSC,
+212,0,908,567,908,567,0,C0.0.0,CD4+ Naive T,CD4 Naive
+212,1,512,314,512,314,0,C1.0.0,CD4+ Central/Transitional Memory T,CD4 TCM
+212,2,501,275,0,0,0,C2.0.0,Classical Monocytes,
+212,3,71,55,71,55,0,C6.0.0,CD8+ Naive T,CD8 Naive
+212,4,435,26,0,0,0,C5.0.0,CD16++ NK,
+212,5,382,66,0,0,0,C3.0.0,Transitional B cells,
+212,6,250,164,250,164,0,C4.0.0,CD8+ Central/ Transitional Memory T,CD8 TCM
+212,7,86,5,86,5,0,C4.0.1,CD8+ TEMRA/ Effector Memory T,CD8 TEM
+212,8,13,4,0,0,0,C7.0.0,Unconventional T CD161+/CD3+,
+212,9,9,3,0,0,0,C7.0.1,Unconventional T CD161hi/CD3+/CD8+,
+212,10,101,94,0,0,0,C8.0.0,Non-classical Monocytes,
+212,11,1,0,1,0,0,C1.1.0,CD4+ TEMRA/ Effector Memory T,CD4 TEM
+212,12,21,17,0,0,0,C3.1.0,Switched B cells,
+212,13,10,3,0,0,0,C3.0.1,Unswitched B cells,
+212,14,21,20,0,0,0,C2.1.0,mDC,
+212,15,3,2,0,0,0,C4.0.2,NKT-like (CD56+/CD3+),
+212,16,14,12,0,0,0,C9.0.0,pDC,
+212,17,9,5,0,0,0,C5.0.1,CD56hi/CD16lo NK,
+212,18,2,1,0,0,0,C0.1.0,Double Negative T,
+212,19,3,0,0,0,0,C4.0.3,CD8+ CD103+ T,
+212,20,2,1,0,0,0,C2.0.1,IgA+ Monocytes,
+212,21,2,1,0,0,0,C2.0.2,HSC,
+215,0,707,511,707,511,0,C0.0.0,CD4+ Naive T,CD4 Naive
+215,1,241,182,241,182,0,C1.0.0,CD4+ Central/Transitional Memory T,CD4 TCM
+215,2,296,176,0,0,0,C2.0.0,Classical Monocytes,
+215,3,359,302,359,302,0,C6.0.0,CD8+ Naive T,CD8 Naive
+215,4,188,30,0,0,0,C5.0.0,CD16++ NK,
+215,5,126,17,0,0,0,C3.0.0,Transitional B cells,
+215,6,66,26,66,26,0,C4.0.0,CD8+ Central/ Transitional Memory T,CD8 TCM
+215,7,96,24,96,24,0,C4.0.1,CD8+ TEMRA/ Effector Memory T,CD8 TEM
+215,8,301,95,0,0,0,C7.0.0,Unconventional T CD161+/CD3+,
+215,9,36,13,0,0,0,C7.0.1,Unconventional T CD161hi/CD3+/CD8+,
+215,10,85,81,0,0,0,C8.0.0,Non-classical Monocytes,
+215,11,2,0,2,0,0,C1.1.0,CD4+ TEMRA/ Effector Memory T,CD4 TEM
+215,12,66,60,0,0,0,C3.1.0,Switched B cells,
+215,13,17,12,0,0,0,C3.0.1,Unswitched B cells,
+215,14,25,23,0,0,0,C2.1.0,mDC,
+215,15,3,2,0,0,0,C4.0.2,NKT-like (CD56+/CD3+),
+215,16,28,23,0,0,0,C9.0.0,pDC,
+215,17,11,8,0,0,0,C5.0.1,CD56hi/CD16lo NK,
+215,18,4,2,0,0,0,C0.1.0,Double Negative T,
+215,19,8,7,0,0,0,C4.0.3,CD8+ CD103+ T,
+215,20,8,7,0,0,0,C2.0.1,IgA+ Monocytes,
+215,21,4,3,0,0,0,C2.0.2,HSC,
+229,0,573,467,573,467,467,C0.0.0,CD4+ Naive T,CD4 Naive
+229,1,225,160,225,160,160,C1.0.0,CD4+ Central/Transitional Memory T,CD4 TCM
+229,2,135,98,0,0,0,C2.0.0,Classical Monocytes,
+229,3,59,42,59,42,42,C6.0.0,CD8+ Naive T,CD8 Naive
+229,4,189,22,0,0,0,C5.0.0,CD16++ NK,
+229,5,285,36,0,0,0,C3.0.0,Transitional B cells,
+229,6,60,34,60,34,34,C4.0.0,CD8+ Central/ Transitional Memory T,CD8 TCM
+229,7,117,23,117,23,23,C4.0.1,CD8+ TEMRA/ Effector Memory T,CD8 TEM
+229,8,5,3,0,0,0,C7.0.0,Unconventional T CD161+/CD3+,
+229,9,6,4,0,0,0,C7.0.1,Unconventional T CD161hi/CD3+/CD8+,
+229,10,60,49,0,0,0,C8.0.0,Non-classical Monocytes,
+229,11,16,5,16,5,5,C1.1.0,CD4+ TEMRA/ Effector Memory T,CD4 TEM
+229,12,23,21,0,0,0,C3.1.0,Switched B cells,
+229,13,8,8,0,0,0,C3.0.1,Unswitched B cells,
+229,14,10,9,0,0,0,C2.1.0,mDC,
+229,15,6,5,0,0,0,C4.0.2,NKT-like (CD56+/CD3+),
+229,16,6,5,0,0,0,C9.0.0,pDC,
+229,17,15,4,0,0,0,C5.0.1,CD56hi/CD16lo NK,
+229,18,2,0,0,0,0,C0.1.0,Double Negative T,
+229,19,3,3,0,0,0,C4.0.3,CD8+ CD103+ T,
+229,20,1,1,0,0,0,C2.0.1,IgA+ Monocytes,
+229,21,2,0,0,0,0,C2.0.2,HSC,
+233,0,307,121,307,121,0,C0.0.0,CD4+ Naive T,CD4 Naive
+233,1,359,175,359,175,0,C1.0.0,CD4+ Central/Transitional Memory T,CD4 TCM
+233,2,201,113,0,0,0,C2.0.0,Classical Monocytes,
+233,3,215,125,215,125,0,C6.0.0,CD8+ Naive T,CD8 Naive
+233,4,253,9,0,0,0,C5.0.0,CD16++ NK,
+233,5,55,11,0,0,0,C3.0.0,Transitional B cells,
+233,6,131,20,131,20,0,C4.0.0,CD8+ Central/ Transitional Memory T,CD8 TCM
+233,7,125,6,125,6,0,C4.0.1,CD8+ TEMRA/ Effector Memory T,CD8 TEM
+233,8,46,6,0,0,0,C7.0.0,Unconventional T CD161+/CD3+,
+233,9,40,9,0,0,0,C7.0.1,Unconventional T CD161hi/CD3+/CD8+,
+233,10,60,51,0,0,0,C8.0.0,Non-classical Monocytes,
+233,11,3,0,3,0,0,C1.1.0,CD4+ TEMRA/ Effector Memory T,CD4 TEM
+233,12,40,29,0,0,0,C3.1.0,Switched B cells,
+233,13,43,30,0,0,0,C3.0.1,Unswitched B cells,
+233,14,20,20,0,0,0,C2.1.0,mDC,
+233,15,2,0,0,0,0,C4.0.2,NKT-like (CD56+/CD3+),
+233,16,17,15,0,0,0,C9.0.0,pDC,
+233,17,4,1,0,0,0,C5.0.1,CD56hi/CD16lo NK,
+233,18,4,3,0,0,0,C0.1.0,Double Negative T,
+233,19,6,1,0,0,0,C4.0.3,CD8+ CD103+ T,
+233,20,0,0,0,0,0,C2.0.1,IgA+ Monocytes,
+233,21,0,0,0,0,0,C2.0.2,HSC,
+234,0,329,190,329,190,0,C0.0.0,CD4+ Naive T,CD4 Naive
+234,1,263,192,263,192,0,C1.0.0,CD4+ Central/Transitional Memory T,CD4 TCM
+234,2,445,270,0,0,0,C2.0.0,Classical Monocytes,
+234,3,250,202,250,202,0,C6.0.0,CD8+ Naive T,CD8 Naive
+234,4,153,19,0,0,0,C5.0.0,CD16++ NK,
+234,5,204,26,0,0,0,C3.0.0,Transitional B cells,
+234,6,56,21,56,21,0,C4.0.0,CD8+ Central/ Transitional Memory T,CD8 TCM
+234,7,43,5,43,5,0,C4.0.1,CD8+ TEMRA/ Effector Memory T,CD8 TEM
+234,8,78,22,0,0,0,C7.0.0,Unconventional T CD161+/CD3+,
+234,9,72,31,0,0,0,C7.0.1,Unconventional T CD161hi/CD3+/CD8+,
+234,10,58,57,0,0,0,C8.0.0,Non-classical Monocytes,
+234,11,0,0,0,0,0,C1.1.0,CD4+ TEMRA/ Effector Memory T,CD4 TEM
+234,12,19,17,0,0,0,C3.1.0,Switched B cells,
+234,13,34,24,0,0,0,C3.0.1,Unswitched B cells,
+234,14,17,14,0,0,0,C2.1.0,mDC,
+234,15,4,1,0,0,0,C4.0.2,NKT-like (CD56+/CD3+),
+234,16,13,10,0,0,0,C9.0.0,pDC,
+234,17,21,9,0,0,0,C5.0.1,CD56hi/CD16lo NK,
+234,18,11,4,0,0,0,C0.1.0,Double Negative T,
+234,19,3,3,0,0,0,C4.0.3,CD8+ CD103+ T,
+234,20,14,8,0,0,0,C2.0.1,IgA+ Monocytes,
+234,21,7,2,0,0,0,C2.0.2,HSC,
+236,0,444,284,444,284,0,C0.0.0,CD4+ Naive T,CD4 Naive
+236,1,242,176,242,176,0,C1.0.0,CD4+ Central/Transitional Memory T,CD4 TCM
+236,2,154,82,0,0,0,C2.0.0,Classical Monocytes,
+236,3,169,120,169,120,0,C6.0.0,CD8+ Naive T,CD8 Naive
+236,4,105,18,0,0,0,C5.0.0,CD16++ NK,
+236,5,43,6,0,0,0,C3.0.0,Transitional B cells,
+236,6,29,11,29,11,0,C4.0.0,CD8+ Central/ Transitional Memory T,CD8 TCM
+236,7,8,2,8,2,0,C4.0.1,CD8+ TEMRA/ Effector Memory T,CD8 TEM
+236,8,36,10,0,0,0,C7.0.0,Unconventional T CD161+/CD3+,
+236,9,64,43,0,0,0,C7.0.1,Unconventional T CD161hi/CD3+/CD8+,
+236,10,16,14,0,0,0,C8.0.0,Non-classical Monocytes,
+236,11,0,0,0,0,0,C1.1.0,CD4+ TEMRA/ Effector Memory T,CD4 TEM
+236,12,20,16,0,0,0,C3.1.0,Switched B cells,
+236,13,20,14,0,0,0,C3.0.1,Unswitched B cells,
+236,14,7,7,0,0,0,C2.1.0,mDC,
+236,15,1,0,0,0,0,C4.0.2,NKT-like (CD56+/CD3+),
+236,16,7,6,0,0,0,C9.0.0,pDC,
+236,17,4,2,0,0,0,C5.0.1,CD56hi/CD16lo NK,
+236,18,9,7,0,0,0,C0.1.0,Double Negative T,
+236,19,1,0,0,0,0,C4.0.3,CD8+ CD103+ T,
+236,20,2,0,0,0,0,C2.0.1,IgA+ Monocytes,
+236,21,0,0,0,0,0,C2.0.2,HSC,
+237,0,837,132,837,132,0,C0.0.0,CD4+ Naive T,CD4 Naive
+237,1,331,147,331,147,0,C1.0.0,CD4+ Central/Transitional Memory T,CD4 TCM
+237,2,194,119,0,0,0,C2.0.0,Classical Monocytes,
+237,3,277,102,277,102,0,C6.0.0,CD8+ Naive T,CD8 Naive
+237,4,167,1,0,0,0,C5.0.0,CD16++ NK,
+237,5,278,14,0,0,0,C3.0.0,Transitional B cells,
+237,6,95,22,95,22,0,C4.0.0,CD8+ Central/ Transitional Memory T,CD8 TCM
+237,7,32,0,32,0,0,C4.0.1,CD8+ TEMRA/ Effector Memory T,CD8 TEM
+237,8,93,5,0,0,0,C7.0.0,Unconventional T CD161+/CD3+,
+237,9,185,17,0,0,0,C7.0.1,Unconventional T CD161hi/CD3+/CD8+,
+237,10,44,38,0,0,0,C8.0.0,Non-classical Monocytes,
+237,11,0,0,0,0,0,C1.1.0,CD4+ TEMRA/ Effector Memory T,CD4 TEM
+237,12,76,55,0,0,0,C3.1.0,Switched B cells,
+237,13,28,14,0,0,0,C3.0.1,Unswitched B cells,
+237,14,17,17,0,0,0,C2.1.0,mDC,
+237,15,0,0,0,0,0,C4.0.2,NKT-like (CD56+/CD3+),
+237,16,18,18,0,0,0,C9.0.0,pDC,
+237,17,6,0,0,0,0,C5.0.1,CD56hi/CD16lo NK,
+237,18,39,11,0,0,0,C0.1.0,Double Negative T,
+237,19,9,6,0,0,0,C4.0.3,CD8+ CD103+ T,
+237,20,2,1,0,0,0,C2.0.1,IgA+ Monocytes,
+237,21,4,1,0,0,0,C2.0.2,HSC,
+245,0,477,278,477,278,278,C0.0.0,CD4+ Naive T,CD4 Naive
+245,1,531,296,531,296,296,C1.0.0,CD4+ Central/Transitional Memory T,CD4 TCM
+245,2,238,171,0,0,0,C2.0.0,Classical Monocytes,
+245,3,135,96,135,96,96,C6.0.0,CD8+ Naive T,CD8 Naive
+245,4,106,6,0,0,0,C5.0.0,CD16++ NK,
+245,5,99,6,0,0,0,C3.0.0,Transitional B cells,
+245,6,65,23,65,23,23,C4.0.0,CD8+ Central/ Transitional Memory T,CD8 TCM
+245,7,320,33,320,33,33,C4.0.1,CD8+ TEMRA/ Effector Memory T,CD8 TEM
+245,8,37,13,0,0,0,C7.0.0,Unconventional T CD161+/CD3+,
+245,9,54,15,0,0,0,C7.0.1,Unconventional T CD161hi/CD3+/CD8+,
+245,10,43,41,0,0,0,C8.0.0,Non-classical Monocytes,
+245,11,222,41,222,41,41,C1.1.0,CD4+ TEMRA/ Effector Memory T,CD4 TEM
+245,12,20,12,0,0,0,C3.1.0,Switched B cells,
+245,13,67,37,0,0,0,C3.0.1,Unswitched B cells,
+245,14,6,6,0,0,0,C2.1.0,mDC,
+245,15,25,2,0,0,0,C4.0.2,NKT-like (CD56+/CD3+),
+245,16,8,7,0,0,0,C9.0.0,pDC,
+245,17,8,1,0,0,0,C5.0.1,CD56hi/CD16lo NK,
+245,18,6,2,0,0,0,C0.1.0,Double Negative T,
+245,19,19,13,0,0,0,C4.0.3,CD8+ CD103+ T,
+245,20,5,3,0,0,0,C2.0.1,IgA+ Monocytes,
+245,21,5,2,0,0,0,C2.0.2,HSC,
+250,0,133,69,133,69,69,C0.0.0,CD4+ Naive T,CD4 Naive
+250,1,363,226,363,226,226,C1.0.0,CD4+ Central/Transitional Memory T,CD4 TCM
+250,2,232,151,0,0,0,C2.0.0,Classical Monocytes,
+250,3,92,75,92,75,75,C6.0.0,CD8+ Naive T,CD8 Naive
+250,4,238,22,0,0,0,C5.0.0,CD16++ NK,
+250,5,200,30,0,0,0,C3.0.0,Transitional B cells,
+250,6,222,132,222,132,132,C4.0.0,CD8+ Central/ Transitional Memory T,CD8 TCM
+250,7,284,55,284,55,55,C4.0.1,CD8+ TEMRA/ Effector Memory T,CD8 TEM
+250,8,42,21,0,0,0,C7.0.0,Unconventional T CD161+/CD3+,
+250,9,16,6,0,0,0,C7.0.1,Unconventional T CD161hi/CD3+/CD8+,
+250,10,70,67,0,0,0,C8.0.0,Non-classical Monocytes,
+250,11,52,9,52,9,9,C1.1.0,CD4+ TEMRA/ Effector Memory T,CD4 TEM
+250,12,85,68,0,0,0,C3.1.0,Switched B cells,
+250,13,19,17,0,0,0,C3.0.1,Unswitched B cells,
+250,14,6,6,0,0,0,C2.1.0,mDC,
+250,15,16,1,0,0,0,C4.0.2,NKT-like (CD56+/CD3+),
+250,16,6,6,0,0,0,C9.0.0,pDC,
+250,17,7,3,0,0,0,C5.0.1,CD56hi/CD16lo NK,
+250,18,5,2,0,0,0,C0.1.0,Double Negative T,
+250,19,2,1,0,0,0,C4.0.3,CD8+ CD103+ T,
+250,20,5,1,0,0,0,C2.0.1,IgA+ Monocytes,
+250,21,2,0,0,0,0,C2.0.2,HSC,
+256,0,473,217,473,217,217,C0.0.0,CD4+ Naive T,CD4 Naive
+256,1,408,275,408,275,275,C1.0.0,CD4+ Central/Transitional Memory T,CD4 TCM
+256,2,455,303,0,0,0,C2.0.0,Classical Monocytes,
+256,3,227,188,227,188,188,C6.0.0,CD8+ Naive T,CD8 Naive
+256,4,69,3,0,0,0,C5.0.0,CD16++ NK,
+256,5,161,20,0,0,0,C3.0.0,Transitional B cells,
+256,6,59,17,59,17,17,C4.0.0,CD8+ Central/ Transitional Memory T,CD8 TCM
+256,7,41,4,41,4,4,C4.0.1,CD8+ TEMRA/ Effector Memory T,CD8 TEM
+256,8,170,35,0,0,0,C7.0.0,Unconventional T CD161+/CD3+,
+256,9,64,31,0,0,0,C7.0.1,Unconventional T CD161hi/CD3+/CD8+,
+256,10,79,70,0,0,0,C8.0.0,Non-classical Monocytes,
+256,11,8,1,8,1,1,C1.1.0,CD4+ TEMRA/ Effector Memory T,CD4 TEM
+256,12,41,26,0,0,0,C3.1.0,Switched B cells,
+256,13,35,25,0,0,0,C3.0.1,Unswitched B cells,
+256,14,29,29,0,0,0,C2.1.0,mDC,
+256,15,7,1,0,0,0,C4.0.2,NKT-like (CD56+/CD3+),
+256,16,9,9,0,0,0,C9.0.0,pDC,
+256,17,10,5,0,0,0,C5.0.1,CD56hi/CD16lo NK,
+256,18,14,7,0,0,0,C0.1.0,Double Negative T,
+256,19,8,4,0,0,0,C4.0.3,CD8+ CD103+ T,
+256,20,6,4,0,0,0,C2.0.1,IgA+ Monocytes,
+256,21,2,1,0,0,0,C2.0.2,HSC,
+261,0,235,95,235,95,95,C0.0.0,CD4+ Naive T,CD4 Naive
+261,1,527,265,527,265,265,C1.0.0,CD4+ Central/Transitional Memory T,CD4 TCM
+261,2,172,96,0,0,0,C2.0.0,Classical Monocytes,
+261,3,152,72,152,72,72,C6.0.0,CD8+ Naive T,CD8 Naive
+261,4,171,9,0,0,0,C5.0.0,CD16++ NK,
+261,5,339,20,0,0,0,C3.0.0,Transitional B cells,
+261,6,146,29,146,29,29,C4.0.0,CD8+ Central/ Transitional Memory T,CD8 TCM
+261,7,127,11,127,11,11,C4.0.1,CD8+ TEMRA/ Effector Memory T,CD8 TEM
+261,8,20,3,0,0,0,C7.0.0,Unconventional T CD161+/CD3+,
+261,9,26,3,0,0,0,C7.0.1,Unconventional T CD161hi/CD3+/CD8+,
+261,10,137,118,0,0,0,C8.0.0,Non-classical Monocytes,
+261,11,53,10,53,10,10,C1.1.0,CD4+ TEMRA/ Effector Memory T,CD4 TEM
+261,12,35,24,0,0,0,C3.1.0,Switched B cells,
+261,13,38,20,0,0,0,C3.0.1,Unswitched B cells,
+261,14,30,26,0,0,0,C2.1.0,mDC,
+261,15,1,0,0,0,0,C4.0.2,NKT-like (CD56+/CD3+),
+261,16,19,18,0,0,0,C9.0.0,pDC,
+261,17,14,2,0,0,0,C5.0.1,CD56hi/CD16lo NK,
+261,18,10,3,0,0,0,C0.1.0,Double Negative T,
+261,19,8,2,0,0,0,C4.0.3,CD8+ CD103+ T,
+261,20,0,0,0,0,0,C2.0.1,IgA+ Monocytes,
+261,21,2,0,0,0,0,C2.0.2,HSC,
+268,0,198,125,198,125,125,C0.0.0,CD4+ Naive T,CD4 Naive
+268,1,617,427,617,427,427,C1.0.0,CD4+ Central/Transitional Memory T,CD4 TCM
+268,2,667,457,0,0,0,C2.0.0,Classical Monocytes,
+268,3,126,105,126,105,105,C6.0.0,CD8+ Naive T,CD8 Naive
+268,4,664,29,0,0,0,C5.0.0,CD16++ NK,
+268,5,203,30,0,0,0,C3.0.0,Transitional B cells,
+268,6,464,176,464,176,176,C4.0.0,CD8+ Central/ Transitional Memory T,CD8 TCM
+268,7,196,33,196,33,33,C4.0.1,CD8+ TEMRA/ Effector Memory T,CD8 TEM
+268,8,147,32,0,0,0,C7.0.0,Unconventional T CD161+/CD3+,
+268,9,70,27,0,0,0,C7.0.1,Unconventional T CD161hi/CD3+/CD8+,
+268,10,84,77,0,0,0,C8.0.0,Non-classical Monocytes,
+268,11,23,10,23,10,10,C1.1.0,CD4+ TEMRA/ Effector Memory T,CD4 TEM
+268,12,36,26,0,0,0,C3.1.0,Switched B cells,
+268,13,24,10,0,0,0,C3.0.1,Unswitched B cells,
+268,14,38,36,0,0,0,C2.1.0,mDC,
+268,15,0,0,0,0,0,C4.0.2,NKT-like (CD56+/CD3+),
+268,16,8,7,0,0,0,C9.0.0,pDC,
+268,17,10,3,0,0,0,C5.0.1,CD56hi/CD16lo NK,
+268,18,3,1,0,0,0,C0.1.0,Double Negative T,
+268,19,16,11,0,0,0,C4.0.3,CD8+ CD103+ T,
+268,20,11,9,0,0,0,C2.0.1,IgA+ Monocytes,
+268,21,6,4,0,0,0,C2.0.2,HSC,
+273,0,919,569,919,569,0,C0.0.0,CD4+ Naive T,CD4 Naive
+273,1,513,320,513,320,0,C1.0.0,CD4+ Central/Transitional Memory T,CD4 TCM
+273,2,215,150,0,0,0,C2.0.0,Classical Monocytes,
+273,3,424,319,424,319,0,C6.0.0,CD8+ Naive T,CD8 Naive
+273,4,405,26,0,0,0,C5.0.0,CD16++ NK,
+273,5,544,35,0,0,0,C3.0.0,Transitional B cells,
+273,6,38,10,38,10,0,C4.0.0,CD8+ Central/ Transitional Memory T,CD8 TCM
+273,7,36,1,36,1,0,C4.0.1,CD8+ TEMRA/ Effector Memory T,CD8 TEM
+273,8,14,1,0,0,0,C7.0.0,Unconventional T CD161+/CD3+,
+273,9,7,3,0,0,0,C7.0.1,Unconventional T CD161hi/CD3+/CD8+,
+273,10,37,36,0,0,0,C8.0.0,Non-classical Monocytes,
+273,11,37,0,37,0,0,C1.1.0,CD4+ TEMRA/ Effector Memory T,CD4 TEM
+273,12,51,29,0,0,0,C3.1.0,Switched B cells,
+273,13,44,28,0,0,0,C3.0.1,Unswitched B cells,
+273,14,11,11,0,0,0,C2.1.0,mDC,
+273,15,2,0,0,0,0,C4.0.2,NKT-like (CD56+/CD3+),
+273,16,12,12,0,0,0,C9.0.0,pDC,
+273,17,9,5,0,0,0,C5.0.1,CD56hi/CD16lo NK,
+273,18,20,13,0,0,0,C0.1.0,Double Negative T,
+273,19,3,2,0,0,0,C4.0.3,CD8+ CD103+ T,
+273,20,2,2,0,0,0,C2.0.1,IgA+ Monocytes,
+273,21,3,3,0,0,0,C2.0.2,HSC,
+277,0,157,35,157,35,0,C0.0.0,CD4+ Naive T,CD4 Naive
+277,1,592,243,592,243,0,C1.0.0,CD4+ Central/Transitional Memory T,CD4 TCM
+277,2,585,444,0,0,0,C2.0.0,Classical Monocytes,
+277,3,51,21,51,21,0,C6.0.0,CD8+ Naive T,CD8 Naive
+277,4,53,2,0,0,0,C5.0.0,CD16++ NK,
+277,5,297,9,0,0,0,C3.0.0,Transitional B cells,
+277,6,173,41,173,41,0,C4.0.0,CD8+ Central/ Transitional Memory T,CD8 TCM
+277,7,167,3,167,3,0,C4.0.1,CD8+ TEMRA/ Effector Memory T,CD8 TEM
+277,8,46,6,0,0,0,C7.0.0,Unconventional T CD161+/CD3+,
+277,9,26,8,0,0,0,C7.0.1,Unconventional T CD161hi/CD3+/CD8+,
+277,10,62,56,0,0,0,C8.0.0,Non-classical Monocytes,
+277,11,384,31,384,31,0,C1.1.0,CD4+ TEMRA/ Effector Memory T,CD4 TEM
+277,12,73,52,0,0,0,C3.1.0,Switched B cells,
+277,13,46,34,0,0,0,C3.0.1,Unswitched B cells,
+277,14,22,22,0,0,0,C2.1.0,mDC,
+277,15,39,0,0,0,0,C4.0.2,NKT-like (CD56+/CD3+),
+277,16,9,8,0,0,0,C9.0.0,pDC,
+277,17,4,0,0,0,0,C5.0.1,CD56hi/CD16lo NK,
+277,18,5,0,0,0,0,C0.1.0,Double Negative T,
+277,19,5,3,0,0,0,C4.0.3,CD8+ CD103+ T,
+277,20,4,3,0,0,0,C2.0.1,IgA+ Monocytes,
+277,21,2,1,0,0,0,C2.0.2,HSC,
+279,0,729,528,729,528,0,C0.0.0,CD4+ Naive T,CD4 Naive
+279,1,414,265,414,265,0,C1.0.0,CD4+ Central/Transitional Memory T,CD4 TCM
+279,2,305,213,0,0,0,C2.0.0,Classical Monocytes,
+279,3,246,215,246,215,0,C6.0.0,CD8+ Naive T,CD8 Naive
+279,4,56,10,0,0,0,C5.0.0,CD16++ NK,
+279,5,86,5,0,0,0,C3.0.0,Transitional B cells,
+279,6,70,29,70,29,0,C4.0.0,CD8+ Central/ Transitional Memory T,CD8 TCM
+279,7,179,30,179,30,0,C4.0.1,CD8+ TEMRA/ Effector Memory T,CD8 TEM
+279,8,92,28,0,0,0,C7.0.0,Unconventional T CD161+/CD3+,
+279,9,128,63,0,0,0,C7.0.1,Unconventional T CD161hi/CD3+/CD8+,
+279,10,44,43,0,0,0,C8.0.0,Non-classical Monocytes,
+279,11,19,4,19,4,0,C1.1.0,CD4+ TEMRA/ Effector Memory T,CD4 TEM
+279,12,36,28,0,0,0,C3.1.0,Switched B cells,
+279,13,44,36,0,0,0,C3.0.1,Unswitched B cells,
+279,14,13,13,0,0,0,C2.1.0,mDC,
+279,15,0,0,0,0,0,C4.0.2,NKT-like (CD56+/CD3+),
+279,16,7,7,0,0,0,C9.0.0,pDC,
+279,17,20,11,0,0,0,C5.0.1,CD56hi/CD16lo NK,
+279,18,17,8,0,0,0,C0.1.0,Double Negative T,
+279,19,6,5,0,0,0,C4.0.3,CD8+ CD103+ T,
+279,20,6,5,0,0,0,C2.0.1,IgA+ Monocytes,
+279,21,2,2,0,0,0,C2.0.2,HSC,

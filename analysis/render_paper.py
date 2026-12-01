@@ -1,4 +1,4 @@
-"""Typeset the editable HTML manuscript with ReportLab and embed the four vector figures."""
+"""Typeset the editable HTML manuscript with ReportLab and embed its vector figures."""
 from html import escape
 from io import BytesIO
 from pathlib import Path
@@ -60,7 +60,8 @@ def render(section,scale,canvas=None):
             rows=[]
             for row in el.findall(".//tr"):
                 rows.append([para(inline(cell),"Study-Bold" if cell.tag=="th" else "Study",8.2*scale,11*scale) for cell in row])
-            tab=Table(rows,colWidths=[WIDTH*.30,WIDTH*.36,WIDTH*.34])
+            widths={3:(.30,.36,.34),4:(.31,.23,.23,.23)}[len(rows[0])]
+            tab=Table(rows,colWidths=[WIDTH*fraction for fraction in widths])
             tab.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#e5efec")),
                 ("LINEBELOW",(0,0),(-1,-1),.4,colors.HexColor("#cbd9d5")),("VALIGN",(0,0),(-1,-1),"TOP"),
                 ("TOPPADDING",(0,0),(-1,-1),6),("BOTTOMPADDING",(0,0),(-1,-1),6)]))
@@ -76,13 +77,13 @@ def render(section,scale,canvas=None):
 
 def main():
     doc=ET.parse(PAPER/"manuscript.html")
-    sections=doc.findall(".//main/section");assert len(sections)==7
+    sections=doc.findall(".//main/section")
     size=next((s for s in [1.0,.99,.98,.97,.96,.95,.94,.93,.92] if min(render(sec,s)[0] for sec in sections)>BOTTOM),None)
     if size is None:raise ValueError([(s.attrib["id"],round(render(s,.92)[0])) for s in sections])
     dest=PAPER/"sequencing_allocation.pdf"
     with BytesIO() as base:
         pdf=Canvas(base,pagesize=letter,invariant=1)
-        pdf.setTitle("Sequencing more cells or sequencing each cell deeper?")
+        pdf.setTitle(doc.findtext(".//main/section/h1"))
         pdf.setAuthor("Sequencing allocation study");pdf.setSubject("Donor-held-out sequencing allocation benchmarks")
         vector=[]
         for i,sec in enumerate(sections,1):
@@ -102,7 +103,7 @@ def main():
                 graphic=PdfReader(str(path)).pages[0]
                 page.merge_transformed_page(graphic,Transformation().scale(factor).translate(x,y),expand=False)
         with dest.open("wb") as handle:out.write(handle)
-    checked=PdfReader(str(dest));assert len(checked.pages)==7 and len(checked.outline)==7
-    print("Rendered seven pages with four embedded vector figures. Text scale",size,flush=True)
+    checked=PdfReader(str(dest));assert len(checked.pages)==len(checked.outline)==len(sections)
+    print(f"Rendered {len(sections)} pages with {sum(map(len,vector))} embedded vector figures. Text scale {size}",flush=True)
 
 if __name__=="__main__":main()

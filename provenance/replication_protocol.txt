@@ -1,0 +1,33 @@
+Independent replication of the T-cell allocation benchmark
+=========================================================
+Local protocol, 1 December 2026. Recorded before examining classifier scores from either new six-class fit. Not externally preregistered. The Hao eight-class results, their budget selection, and the Kotliarov source annotations were already known. No cohort, label or budget will be replaced because of a classifier outcome.
+
+Question: does the direction of a small reference's allocation advantage generalize to an independent baseline human PBMC study? This is a within-cohort, held-out-donor replication, not transfer of a Hao-trained model into another study. A six-class Hao refit separates changing the endpoint from changing the cohort. Molecular budgets only: no external replication of the dollar calibration, monocyte response, or pancreas results is claimed.
+
+Source and mapping fixed without classifier outcomes
+---------------------------------------------------
+Kotliarov, Sparks et al., Nature Medicine 2020, doi:10.1038/s41591-020-0769-8. Day-zero healthy human PBMC CITE-seq; Figshare 11349761 v1, doi:10.35092/yhjc.11349761.v1. Use integer RNA molecule counts, not normalized RNA, antibody counts, or expression imputed from proteins. Use the authors' highest-resolution published cluster labels (p3_dist_3) and donor identities. The six pairs below are comparable phenotypes, not identical gating definitions.
+
+Hao RNA celltype.l2   Kotliarov author cluster and meaning
+CD4 Naive             C0.0.0 CD4+ naive
+CD4 TCM               C1.0.0 CD4+ central/transitional memory
+CD4 TEM               C1.1.0 CD4+ TEMRA/effector memory
+CD8 Naive             C6.0.0 CD8+ naive
+CD8 TCM               C4.0.0 CD8+ central/transitional memory
+CD8 TEM               C4.0.1 CD8+ TEMRA/effector memory
+
+Exclude all other types in both cohorts. Do not guess Treg/MAIT from RNA markers or transfer labels from Hao. Proteins may have informed the authors' labels, but are not prediction features. No selection using responder status. Retain cells with at least 2,048 observed RNA UMIs. Eligible Kotliarov donors must have at least 400 eligible cells and representation of all six labels. Use the first eight eligible identifiers in deterministic sorted order, or all eligible donors if fewer than eight. This holds the training donor count comparable to Hao where possible. Cap queries at 1,200 cells/donor by label-blind random sampling (seed 614029); inventory all source and retained donors. Require all six labels among each donor's evaluated cells; do not resample a missing class into a panel. For Hao, restrict the existing 9,600-cell panel without replacing excluded cells. Do not make a cross-atlas gene intersection: fits and feature selection are wholly within cohort.
+
+Paired experiments
+------------------
+Eight paired draws per cohort, leaving one whole donor out at a time. Sample 400 candidate cells/donor, randomize the order of the other donors and cycle through them; the 100-cell arm is a prefix of the 400-cell arm. Use original training streams (67081/2 for cells, 67081/3 for depths), integer multivariate hypergeometric thinning at 16, 32, 64, 128, 256, 512, 1,024 and 2,048 UMIs per cell, and the same molecules for overlapping training cells up to the shallower depth. Seeds and query banks are fixed across classifiers and draws. Query cells never enter their training fold. Compare n=100 versus n=400 at six equal total training budgets: 6,400, 12,800, 25,600, 51,200, 102,400 and 204,800 captured molecules.
+
+Use one nested query bank including 2,048, 1,024, 512, 256, 128, 64, 32 and 16 molecules per cell. Score both arms on common fixed 256/1,024/2,048 queries and at common depths B/400 and B/100. Also score cap_2048: start with the same 2,048 molecules but give each arm min(2,048, B/n) query molecules. The cap is not equal information between arms. Do not choose a query depth using held-out scores. Alias conditions at identical depths are the same predictions, not extra replicates.
+
+All seven archived classifiers and their fixed settings (see robustness_protocol.txt): class-balanced logistic regression, whitened 15-neighbor kNN as a failure control, unwhitened/cosine/CV-k neighbors, random forest and Spearman centroid. Square-root CP10k, training-only gene selection, PCA and model parameters; no retuning on external labels. Compute macro-F1 and the training-frequency prior chance separately over the six evaluated classes, from donor-specific counts. Pair by cohort, draw and held-out donor. Average draws within donor and weight donors equally, never pool cells or treat folds as independent cohorts.
+
+Decision rules and reporting
+----------------------------
+Signed contrast = mean F1(400) minus mean F1(100). Both arms must exceed the equal-donor prior by >=0.03 AND each must beat its donor-specific prior in >=ceil(7D/8) of D donors. A counted preference also needs |contrast| >=0.02 and the same sign in >=ceil(7D/8) donor means. Anything else is no counted preference, not equivalence. Record both absolute scores, chance, donor directions, per-fold confusions and the other classifiers regardless of outcome. Monte Carlo variability across draws and leave-one-donor ranges are descriptive, not population confidence intervals.
+
+Primary: at 204,800 training UMIs, check the logistic preference for 400 on fixed 1,024, then the policy reversal from 400 on fixed 2,048 to 100 on cap_2048. Judge each component separately using the two-arm rule in each six-class cohort; effects of the expected sign below threshold are directional agreement only. For the whole allocation-policy pattern to replicate, all three counted preferences must agree in both cohorts. Also report the paired change in the signed gap from fixed_2048 to cap_2048; attenuation is not itself a reversal. Secondary: at 25,600, check preference for 100 under cap_2048, report fixed-query functionality and all classifier results across the grid. No post-hoc switch to the most favorable classifier or budget.

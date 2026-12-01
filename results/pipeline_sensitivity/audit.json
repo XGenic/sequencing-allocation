@@ -1,0 +1,23 @@
+{
+  "fold_policy_scores": 5120,
+  "draws": 8,
+  "held_out_donors": 8,
+  "classes": [
+    "CD4 Naive",
+    "CD4 TCM",
+    "CD4 TEM",
+    "CD8 Naive",
+    "CD8 TCM",
+    "CD8 TEM",
+    "Treg",
+    "MAIT"
+  ],
+  "paired_training_arms": 256,
+  "unique_logistic_fits": 768,
+  "max_solver_iterations": 1328,
+  "baseline_policy_rows_matching_robustness_archive": 1280,
+  "baseline_distinct_depth_confusions_matching_robustness_archive": 896,
+  "fixed_1024_confusions_matching_original_allocation": 256,
+  "balanced_accuracy_chance": 0.125,
+  "uniform_micro_accuracy_chance": 0.125
+}
